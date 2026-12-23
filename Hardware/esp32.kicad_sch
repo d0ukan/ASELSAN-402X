@@ -5064,7 +5064,7 @@
 		)
 		(uuid "3cc02a55-799c-4062-ba36-662cbfddb22f")
 	)
-	(text "ESP32-C3-MINI-1 (assembled by default; J2/J3 sockets fitted too - plug a SuperMini only after REMOVE FOR MODULE)"
+	(text "ESP32-C3-MINI-1"
 		(exclude_from_sim no)
 		(at 15.24 27.94 0)
 		(effects
@@ -5074,9 +5074,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "1c9dfe70-339c-440c-9b73-8f4ac1ecd6e2")
+		(uuid "0ce15826-9a02-4bc4-880d-2c1b16d29da9")
 	)
-	(text "USB-C (device, USB 2.0 FS) + ESD"
+	(text "USB-C + ESD"
 		(exclude_from_sim no)
 		(at 38.1 50.8 0)
 		(effects
@@ -5086,9 +5086,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "e2c80a67-97ee-43d0-8ec2-a1b363a38ce1")
+		(uuid "9d10e3a8-a9db-4aa4-ad38-4834b56978f8")
 	)
-	(text "RESET / EN (RC 10k / 1uF)"
+	(text "RESET"
 		(exclude_from_sim no)
 		(at 83.82 35.56 0)
 		(effects
@@ -5098,9 +5098,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "019dfecc-b1bf-4f8d-bde1-db7b9f118946")
+		(uuid "c164c8b0-f2d8-450a-85b7-6a93580c77ba")
 	)
-	(text "REMOVABLE ISOLATION - REMOVE FOR MODULE (REQ-21)"
+	(text "REMOVE FOR MODULE (R25-R31)"
 		(exclude_from_sim no)
 		(at 142.24 114.3 0)
 		(effects
@@ -5110,9 +5110,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "005b9323-0cc4-4a8e-a0ae-9a1a5ee4bac4")
+		(uuid "ede9366a-9178-41b7-bf52-250e58476853")
 	)
-	(text "U3 side -> shared nets; all 0R 0603 (C21189), next to U3"
+	(text "Before plugging a SuperMini into J2/J3: remove R25-R31."
 		(exclude_from_sim no)
 		(at 142.24 167.005 0)
 		(effects
@@ -5121,20 +5121,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "cbc18f1c-9f83-4dd6-af94-7575317ef9eb")
+		(uuid "e353bbd3-57f5-4760-9a8e-dd639004c280")
 	)
-	(text "REMOVE FOR MODULE (silkscreen list U3 block):\nR25 R26 R27 R28 R29 R30 R31\n\nRemove these 7 parts before plugging an ESP32-C3\nSuperMini into J2/J3: U3 is then unpowered and has\nno link to +3V3 or any shared net (no back-feed\nthrough its I/O ESD diodes). All U3 strap / EN\npull-ups sit on +3V3_ESP behind R25.\nUSB-C J6 / U4 / D7 / D8 / U5 LDO may stay: J6\nthen only feeds +3V3 through U5 (source-only OR,\nPower note 12); remove D7 to disable it."
-		(exclude_from_sim no)
-		(at 198.12 119.38 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "e0140962-56e2-4e94-a6e6-57dcb562aca9")
-	)
-	(text "R15/R16 0R (D-/D+ series)"
+	(text "R15, R16: 0R\nUSB D+/D-: 90 ohm diff"
 		(exclude_from_sim no)
 		(at 111.76 94.615 0)
 		(effects
@@ -5143,20 +5132,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "c95dd693-1dce-4966-a36e-731cd4702c28")
+		(uuid "c25bbbd2-1887-4336-ac34-4b1b34480037")
 	)
-	(text "USB D+/D- pair: USB 2.0 Full Speed 12 Mbit/s,\n90 ohm diff nominal, net class USB (DIF-08: FS,\n< 50 mm -> coupled pair, no controlled impedance)"
-		(exclude_from_sim no)
-		(at 63.5 121.92 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "2db08741-d5d6-488d-bd59-1930a2fdd468")
-	)
-	(text "NOTES (assembled ESP32, REQ-12/REQ-13) - ESP32-C3-MINI-1 datasheet v2.2 (Espressif)\n1. U3 fitted in the default Full-assembled and ESP_ASM; SuperMini sockets J2/J3 in FULL_MOD / GPS_ASM\n   (or by hand after removing R25-R31, REQ-20/21); no ESP32 in GPSONLY_*.\n   U3 uses the SuperMini GPIOs: GPIO5 = UART RX from R1OUT (ESP_RX), GPIO6/7 = port 2 TX2/RX2\n   (REQ-11), GPIO4 = UART RX from the GPS (GPS_TX), GPIO3 = UART TX -> T1IN radio RX (ESP_TX), GPIO10 = GPS RX\n   (GPS_RX, REQ-16). 3 serial links on 2 HW UARTs -> one is a software UART (9600). GPIO20/21 free (boot log).\n   U3 reaches the shared nets only through R26-R31 and +3V3 only through R25 (REQ-21). GPIO0/GPIO1 unused (NC).\n2. Strapping (DS 4, Table 4-3): GPIO9 R10 10k pull-up + SW2 BOOT to GND (0 = download); GPIO8 R11 10k pull-up\n   (must be 1 for download); GPIO2 R12 10k pull-up (recommended). EN: R9 10k + C20 1 uF (DS 9) + SW1 RESET.\n3. Programming / debug: native USB-Serial-JTAG on GPIO18 (D-) / GPIO19 (D+) via J6 USB-C; hold BOOT, tap RESET\n   for download mode. U0TXD/U0RXD (boot log) on TP10/TP11. CC1/CC2 5.1k Rd each = USB device, 5 V only.\n4. U4 USBLC6-2SC6 at the connector (ESD on D+/D-/VBUS); J6 shell (SH) on CHASSIS_GND (ring; GND only via R6, HW-093).\n   USB pair segments USB_D+/-, USB_ESD_D+/-, ESP_D+/- = net class USB (diff pair, 90 ohm nominal).\n5. VBUS powers the board through D7 + U5 LDO (+ D8 TVS) on the Power sheet (REQ-13, notes 11-16 there); radio\n   and USB may be connected together (no back-feed beyond D7 leakage).\n6. Antenna: U3 antenna end at a board edge, copper keep-out both layers (footprint zone), no parts/traces\n   under the antenna; RS232 and buck away from the antenna (RF-B, PCB notes)."
+	(text "Programming over USB-C (J6). Download mode: hold BOOT, tap RESET."
 		(exclude_from_sim no)
 		(at 15.24 129.54 0)
 		(effects
@@ -5165,7 +5143,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "9becfce3-abd1-4c3c-bee6-1b78c29495dc")
+		(uuid "132e0608-5e72-4c99-b060-0dfbcb7ef67e")
 	)
 	(symbol
 		(lib_id "ASELGATE_4021:ESP32-C3-MINI-1")

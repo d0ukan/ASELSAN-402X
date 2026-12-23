@@ -2073,3 +2073,14 @@ Findings:
 - HW097-04 (info): `_BOM.csv` is UTF-8 without BOM ("–", "ü" in the USER-SUPPLIED supplier notes); Excel opening the .csv directly may show mojibake. Use the `.xlsx` / `.pdf` copies (not checked for this); the JLC upload file `_BOM_JLC.csv` is ASCII.
 
 Verdict at R03 c1650ed: manufacturing PASS. 0 blocker, 0 major, 2 minor, 2 info.
+
+## HW-099 Designer: schematic text declutter (R03, text only, user request 2026-12-23)
+
+User: too much writing on the schematic. Long notes moved to `docs/Schematic-Notes.md` (note numbers kept); sheets keep titles, pin labels and short notes. `build.py` / `docsheets.py` edited; only text and documentation graphics merged into `Hardware/*.kicad_sch` with the new `Hardware/tools/merge_text.py` (a full regeneration would renumber power symbols and change UUIDs). PCB file unchanged.
+
+| Check | Result |
+| :--- | :--- |
+| Netlist default + 5 variants vs ea270c1 (Designer; repeated by Manager) | identical except source path / date |
+| ERC / DRC with parity vs ea270c1 | ERC 0; DRC same 8 + 4 documented items, 0 unconnected |
+
+Open (cosmetic, older than this task): symbol field text touches at TP10/TP11, R13/R14, M3/W1.

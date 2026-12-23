@@ -2653,18 +2653,6 @@
 		)
 		(uuid "87f1b162-c175-4173-82e8-7abade03cdc2")
 	)
-	(text "RADIO CONNECTOR J1 - DA-15 male (to radio option port via 1:1 M/F cable)"
-		(exclude_from_sim no)
-		(at 15.24 27.94 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
-			)
-			(justify left top)
-		)
-		(uuid "bba02372-0421-480c-b2fc-8931aac677e2")
-	)
 	(text "TEST PADS"
 		(exclude_from_sim no)
 		(at 124.46 58.42 0)
@@ -2676,41 +2664,6 @@
 			(justify left top)
 		)
 		(uuid "2ed022d7-2d91-403b-849c-cc7e2160077a")
-	)
-	(text "MECHANICAL / USER-SUPPLIED MODULES"
-		(exclude_from_sim no)
-		(at 109.22 96.52 0)
-		(effects
-			(font
-				(size 1.5 1.5)
-				(bold yes)
-			)
-			(justify left top)
-		)
-		(uuid "1817a3d9-a57a-433a-ae91-f89eeba298ee")
-	)
-	(text "RS232 PORT 2 - J5 (REQ-11)"
-		(exclude_from_sim no)
-		(at 15.24 123.19 0)
-		(effects
-			(font
-				(size 1.5 1.5)
-				(bold yes)
-			)
-			(justify left top)
-		)
-		(uuid "cf70d78d-4bcf-482d-8834-03d2b33c0cf7")
-	)
-	(text "R6 = single-point GND-CHASSIS_GND bond near J1, removable"
-		(exclude_from_sim no)
-		(at 90.17 125.73 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "110be4bf-8e49-408f-8a71-7bd535c16702")
 	)
 	(text "<- pin 2 = SW 13.2 V"
 		(exclude_from_sim no)
@@ -2745,18 +2698,65 @@
 		)
 		(uuid "60045767-de33-4b51-859d-4b5dc27e6bbe")
 	)
-	(text "Test group: TP1 VIN, TP2 3V3, TP3 GND (GND of the group), TP10 TX0 / TP11 RX0 (ESP32 page)"
+	(text "RADIO CONNECTOR (DA-15 MALE)"
 		(exclude_from_sim no)
-		(at 129.54 83.82 0)
+		(at 15.24 27.94 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "bcec2b44-3c22-4dae-a047-b00792ffea5d")
+	)
+	(text "To the radio option port with a 1:1 M/F cable."
+		(exclude_from_sim no)
+		(at 15.24 33.02 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left top)
 		)
-		(uuid "9b534116-c16a-40e5-a57e-1bbec50bf05f")
+		(uuid "913fdc56-9544-495e-b397-92562bdad8cb")
 	)
-	(text "1 TX out / 2 RX in / 3 GND (board side;\nPC needs null-modem TX<->RX crossover)"
+	(text "MOUNTING HOLES AND PLUG-IN MODULES"
+		(exclude_from_sim no)
+		(at 109.22 96.52 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "a1e4f615-b09f-4e27-920a-45b50d8d5974")
+	)
+	(text "RS232 PORT 2"
+		(exclude_from_sim no)
+		(at 15.24 123.19 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "4ca6d492-1342-4f67-b0aa-17ed3ea2e4e9")
+	)
+	(text "R6: only GND-CHASSIS link"
+		(exclude_from_sim no)
+		(at 90.17 125.73 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "5f9719f4-2234-4508-a2ba-3b0ee51c9e4b")
+	)
+	(text "1 TX out, 2 RX in, 3 GND.\nTo a PC: use a crossed (TX<->RX) cable."
 		(exclude_from_sim no)
 		(at 63.5 136.525 0)
 		(effects
@@ -2765,18 +2765,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "39bb8b90-6322-4881-a261-a98501cb99e3")
-	)
-	(text "NOTES\n1. J1 shell (SH), J6 USB-C shell (ESP32 sheet, HW-093) and H1-H4 (M3 PTH) on CHASSIS_GND = perimeter ring (G0.5 PCB-1);\n   R6 0R bonds it to GND at one point (the only GND-CHASSIS_GND bond).\n2. Unused DB15 pins 3-6, 8-14 not connected. VIN_RAW = DB15-2 before fuse (power symbol, PWR_FLAG here).\n3. TP1-TP3, TP10, TP11 (REQ-25): 1.5x1.5 mm SMD probe pads, top side, no BOM line. J1 / J5 pins are the RS232 probe points.\n4. M1/M2 are BOM-only placeholders for the user-supplied modules (variants FULL_MOD / GPS_ASM / ESP_ASM / GPSONLY_MOD).\n5. J5 RS232 levels (+-5.5 V); port 2 idles at mark when ESP32 absent (GPSONLY_*). J5 TX/RX are board-side\n   names: a PC / USB-RS232 adapter needs a null-modem (TX<->RX crossover) cable (F-302)."
-		(exclude_from_sim no)
-		(at 15.24 147.32 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "8a778bf6-0213-4979-b599-96a99ca41127")
+		(uuid "553b59f9-e55b-45d0-8820-40e2a01b2774")
 	)
 	(symbol
 		(lib_id "Connector:DA15_Pins_MountingHoles")

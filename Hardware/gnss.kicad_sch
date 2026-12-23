@@ -2543,7 +2543,7 @@
 		)
 		(uuid "dd472bf8-54a9-4acc-9437-057758c9b7f0")
 	)
-	(text "ATGM336H-5N GNSS (assembled by default; J4 socket fitted too - plug a GY-NEO6MV2 only after REMOVE FOR MODULE)"
+	(text "GNSS RECEIVER (ATGM336H-5N)"
 		(exclude_from_sim no)
 		(at 15.24 27.94 0)
 		(effects
@@ -2553,9 +2553,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "3fe072d6-0f31-479f-acc1-184ad8a83c0f")
+		(uuid "eac46e39-dafd-4875-91b7-68376aab4d79")
 	)
-	(text "ACTIVE-ANTENNA BIAS + RF (50 ohm) -> u.FL"
+	(text "ANTENNA SUPPLY + RF"
 		(exclude_from_sim no)
 		(at 139.7 50.8 0)
 		(effects
@@ -2565,9 +2565,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "26c3d17b-db95-4382-9897-5a1f2f4c49b8")
+		(uuid "25bb9420-cff1-4e76-8615-5eb9d8d4584e")
 	)
-	(text "NMEA 9600 -> ESP32 GPIO4 (REQ-16; R20 bypass to T1IN\nonly without ESP32); shared with J4 pin 3 / pin 2"
+	(text "NMEA, 9600 baud"
 		(exclude_from_sim no)
 		(at 43.18 99.695 0)
 		(effects
@@ -2576,9 +2576,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "add6a9af-dd0b-4f37-9b55-b7d85c339f37")
+		(uuid "81e2e27e-c3f7-412b-9b86-cc4c757a48f3")
 	)
-	(text "REMOVE FOR MODULE (silkscreen list U6 block):\nFB1 R32 R33\nRemove these 3 parts before plugging a GY-NEO6MV2\ninto J4: U6 is then unpowered and has no link to\n+3V3 or GPS_TX / GPS_RX. VCC_RF / antenna bias\n(R19, L2, J7) is fed from U6 itself: no other path."
+	(text "Before plugging a GY-NEO6MV2 into J4:\nremove FB1, R32, R33."
 		(exclude_from_sim no)
 		(at 15.24 38.1 0)
 		(effects
@@ -2587,9 +2587,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "9ae34777-b5c9-4978-9578-23bff80abd9b")
+		(uuid "c4f9b804-0889-4d4d-a9cd-c3a70f203737")
 	)
-	(text "50 ohm GCPW: 1.2 mm / 0.2 mm gap on 1.6 mm FR-4 (est.),\nas short as possible (< 10 mm), RF-03..07"
+	(text "RF line: 50 ohm.\nRemove R19 for a DC-shorted passive antenna."
 		(exclude_from_sim no)
 		(at 142.24 106.68 0)
 		(effects
@@ -2598,20 +2598,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "44ef284c-d963-4029-8be6-67f1135c0bad")
+		(uuid "8fee7ef2-e7e2-47e6-8e16-6c32445a3312")
 	)
-	(text "NOTES (assembled GNSS, REQ-14) - ZHONGKEWEI ATGM336H-5NR32 user manual v1.0 (2020-07-30)\n1. U6 fitted in the default Full-assembled, GPS_ASM, GPSONLY_ASM; GY-NEO6MV2 on J4 in FULL_MOD / ESP_ASM /\n   GPSONLY_MOD (or by hand after removing FB1 / R32 / R33, REQ-20/21).\n   REQ-16: U6 TXD -> GPS_TX -> ESP32 GPIO4 (like J4 pin 3); ESP32 GPIO10 -> GPS_RX -> U6 RXD (like J4 pin 2),\n   R22 idles RXD high. Without ESP32 (GPSONLY_*) R20 bridges GPS_TX to T1IN. Never two drivers on GPS_TX.\n2. VCC = +3V3_GNSS behind FB1 + C23 10 uF / C24 100 nF (ref. 2.7.1; ripple < 50 mVpp, 2.8). R17 / R22 / R21 on\n   +3V3_GNSS too, so removing FB1 / R32 / R33 leaves U6 unpowered and off every shared net (REQ-21).\n   VBAT (pin 6) tied to VCC: no backup battery (REQ-14). Pin 7 reserved on the ATGM336H -> floating; R21 (DNP)\n   would feed VCC_IO for an unverified u-blox MAX-M10S alternate only. VCC 3.3 V +-10 % (ZKW 2.4).\n3. ON/OFF (pin 5, active-low shutdown) held high by R17; nRESET (pin 9) open (manual: leave floating if unused);\n   1PPS (pin 4) open (REQ-25, no probe pad). Pins 13/15/18 reserved, 16/17 = RXD1/TXD1 (2nd UART, unused) - all open.\n4. Antenna bias: module VCC_RF (pin 14, 3.3 V) has an internal 50 mA short-circuit limit and open/short\n   detection (GPTXT ANTENNA OK/OPEN/SHORT) - this is the REQ-14 limiter. R19 10R = bias enable / sense only\n   -> C27 bypass -> L2 27 nH choke -> antenna side of the RF line -> J7 centre pin. Passive antennas also work\n   (DC-open patch: no current; DC-shorted antenna: remove R19). RF_IN is DC-blocked inside the module (ref.\n   2.7.1 feeds VCC_RF straight into RF_IN through 47 nH; L2 = 27 nH because 47 nH is above its SRF at L1).\n5. RF-07 pi network C26 / R18 0R / C25 (shunts DNP) next to J7; 50 ohm GCPW from J7 to U6 pin 11, solid GND\n   below, via fence; keep the buck (SW node, L1) and the ESP32 antenna away. RF not measured (RF-09)."
-		(exclude_from_sim no)
-		(at 15.24 121.92 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "a00f839b-c4a4-4b46-919d-71ea66f14af9")
-	)
-	(text "USER-SUPPLIED ANTENNA (Full-assembled / GPS_ASM / GPSONLY_ASM)"
+	(text "USER-SUPPLIED ANTENNA"
 		(exclude_from_sim no)
 		(at 152.4 121.92 0)
 		(effects
@@ -2621,7 +2610,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "d4e9face-64eb-469f-aa63-661a547540fc")
+		(uuid "096d1dac-bd46-4961-b5ae-c16016ba5abf")
 	)
 	(symbol
 		(lib_id "ASELGATE_4021:ATGM336H-5N")

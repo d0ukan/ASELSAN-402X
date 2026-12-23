@@ -115,10 +115,11 @@ OLD = keepuuid.load(os.path.join(REPO, "Hardware"), PROJECT + ".kicad_sch")
 keepuuid.apply_sheets(OLD, (root, cv, ct, pw, it, cn, es, gn))
 root_uuid = root.file_uuid
 
+# HW-099 (user): only short notes on the sheets; the full numbered notes are in docs/Schematic-Notes.md
 # ======================= POWER SHEET =======================
 s = pw
 s.text("POWER INPUT & PROTECTION", 12, 22, 2, True)
-s.text("3V3 BUCK REGULATOR (TI LMR51420, 1.1 MHz synchronous)", 86, 22, 2, True)
+s.text("3V3 BUCK REGULATOR", 86, 22, 2, True)
 s.text("POWER LED", 178, 22, 2, True)
 s.pwr("VIN_RAW", 16, 36)
 s.wire((16, 36), (16, 40), (21, 40))
@@ -231,46 +232,11 @@ D4 = s.add("Device:LED", "D4", "RED PWR", RAILX, 59, 90, ref_at=(RAILX + 3.5, 58
 s.wire(R1.pin(2), D4.pin("A"))
 s.pwr("GND", RAILX, 64, hide_val=True)
 s.wire(D4.pin("K"), (RAILX, 64))
-s.text("Unlabelled ground symbols = net GND.", 12, 64, 1.27)
-s.text(
-    "NOTES (power) - buck designed per TI LMR51420 datasheet SLUSEF6C (Nov 2022); section / table / equation numbers given\n"
-    "1. F1 resettable PTC 1206 (REQ-23): Ihold 0.5 A / Itrip 1.0 A @ 25 C, 30 V (Jinrui datasheet: 25 C data only).\n"
-    "   Input ~0.19 A at 11 V (3V3 <= 0.5 A peak, eta >= 80 %). Derating 0.35 A @ 60 C / 0.31 A @ 70 C / 0.25 A @ 85 C\n"
-    "   is from the alternate BHFUSE BSMD1206-050-30V (C883126) datasheet. Not a fast trip: seconds to minutes near 1 A\n"
-    "   (<= 0.1 s only at 8 A); it protects the board / cable against shorts. The radio's 1 A output limit (DB15-2)\n"
-    "   relies on the radio's own protection. R1max 1 ohm.\n"
-    "2. D1 series Schottky = cheapest reverse-polarity protection (1 basic part). Drop ~0.35 V + F1 <= 0.2 V -> U1 VIN 10.45..14.65 V.\n"
-    "3. D2 SMAJ18A input TVS (user decision 2026-11-30), pin 1 = K on VIN, after D1. 18 V standoff > 15 V max;\n"
-    "   29.2 V clamp < U1 VIN 36 V operating / 38 V abs max (7.1, 7.3); C15/C16 50 V, C1 35 V.\n"
-    "4. U1 LMR51420YDDCR (Y = 1.1 MHz, PFM at light load, Table 5). EN tied to VIN (Table 6-1, 8.3.3: allowed, EN <= VIN+0.3 V\n"
-    "   always met); no UVLO divider: internal UVLO 3.89..4.5 V (7.5) << 10.45 V min. CBOOT C17 100 nF X7R 50 V (8.3.5, 9.2.2.7).\n"
-    "   CIN C15+C16 2x10 uF/50 V X5R (~4 uF each at 15 V) + C2 100 nF at U1 pins 3/1 (9.2.2.6: >= 4.7 uF, 2x Vin rating, +0.1 uF);\n"
-    "   C1 100 uF electrolytic = bulk / cable damping (9.3). No feed-forward cap (internal compensation, none in the datasheet).\n"
-    "5. FB divider (Eq. 3 / 9): VOUT = VREF x (1 + RFBT/RFBB) = 0.6 V x (1 + 120k/27k) = 3.267 V (R7/R8 1 % E24, JLC Basic).\n"
-    "   VREF 0.591..0.609 V (7.5); PFM regulation -1.5/+2.5 % (7.6, includes VREF); divider ratio with 1 % parts +-1.63 %.\n"
-    "   Worst-case DC: 3.267 x 0.985 x 0.984 = 3.166 V .. 3.267 x 1.025 x 1.016 = 3.404 V vs REQ-02 3.135..3.465 V: PASS\n"
-    "   (31 / 61 mV margin). Set point below 3.30 V on purpose to centre the asymmetric PFM band (100k/22.1k: 3.454 V high).\n"
-    "   RFBT 120k is just above the 10..100k recommendation (8.3.2), far below the 1 MOhm limit; divider current 22 uA.\n"
-    "6. L1 3.3 uH (Table 9-2: 1.1 MHz, 3.3 V). Eq. 10 at VIN 15 V: dIL = 3.3 x (15-3.3) / (15 x 3.3u x 1.1M) = 0.71 App,\n"
-    "   KIND = 0.71 / 2 A = 0.36 (0.2..0.6, 9.2.2.4); worst (L -20 %, 0.95 MHz) 1.03 App; peak at 0.5 A load 0.86..1.02 A.\n"
-    "   Isat 6 A > HS peak current limit max 5.1 A (7.5) as 9.2.2.4 requires -> no saturation at short / hiccup.\n"
-    "   ton_min (Eq. 6): VIN_MAX without foldback = 3.3 / (1.25 MHz x 70 ns) = 37.7 V > 29.2 V clamp; Eq. 7: VIN_MIN = 4.1 V.\n"
-    "7. COUT C3-C5 3x22 uF/25 V X5R 0805 (~13 uF each at 3.3 V = ~39 uF; Table 9-2: 2x10 uF). Ripple (Eq. 12/13):\n"
-    "   0.71 / (8 x 1.1M x 39u) = 2 mV + 0.71 A x ~3 mOhm = 2 mV -> < 5 mVpp (worst 1.03 App: < 8 mVpp); PFM < 10 mVpp.\n"
-    "   Load step 0.3 A (ESP32-C3 Wi-Fi TX), Eq. 14: dV = 4 x 0.3 / (1.1M x 39u) = 28 mV (~21 mV with C11/C13 at the modules).\n"
-    "   Worst DC + step + ripple: 3.166 - 0.021 - 0.004 = 3.141 V .. 3.404 + 0.025 = 3.429 V: inside +-5 % (verify on scope).\n"
-    "8. Efficiency / thermal: estimate 80..88 % at 12 V, 0.1..0.5 A (Fig. 7-3 class). Worst loss 1.65 W x (1/0.8 - 1) = 0.41 W\n"
-    "   at 0.5 A peak (~0.1 W at 0.15 A average); 2-layer RthJA ~80 C/W (7.4 note) -> Tj <= 70 + 33 = 103 C < 125 C (9.4.1).\n"
-    "   Input ripple 0.5 A x D(1-D) / (f x 8 uF) = 11 mVpp; CIN RMS 0.22 A.\n"
-    "9. Layout (9.4 / PCB notes SCH-16): C2, C15, C16 at U1 pins 3/1 with top-side GND; small SW copper; R7/R8 at U1 pin 4,\n"
-    "   FB trace away from SW / L1; COUT GND returned close to U1 pin 1.\n"
-    "10. DUAL SUPPLY WARNING (F-205/HW002-F08, accepted): disconnect radio power (DB15) while the ESP32-C3 SuperMini USB-C\n"
-    "   is connected. The module LDO output and this 3V3 rail are tied together (no OR-ing diode). Silkscreen warning at PCB.\n"
-    "   With VIN = 0 the 3V3 rail back-feeds VIN through the U1 high-side body diode (~2.7 V < UVLO, U1 stays off).",
-    12, 70, 1.27)
+s.text("Input 11-15 V from the radio. 3V3 load: 0.5 A max.", 12, 64, 1.27)
+s.text("Ground symbols without a name = GND.", 12, 67, 1.27)
 
 # ---- R02 (HW-045, REQ-13): USB VBUS -> 3V3 LDO, source-only OR-ing with the buck (assembled ESP32 option)
-s.text("USB 5 V -> 3V3 LDO (assembled ESP32 option, REQ-13)", 118, 68, 1.5, True)
+s.text("USB 5 V -> 3V3 LDO", 118, 68, 1.5, True)
 s.pwr("VBUS", 122, 74)
 s.wire((122, 74), (122, 78), (127, 78))
 # HW047-S2-03: VBUS hot-plug clamp (cable L + ceramic C21 ringing vs AP2112 VIN abs max 6.5 V); place at J6
@@ -314,42 +280,13 @@ s.wire(C22.pin(2), (172, 87))
 s.pwr("GND", 172, 87, hide_val=True)
 s.pwr("+3V3", 180, 74)
 s.wire((180, 74), (180, 78))
-s.text(
-    "NOTES (USB power path, REQ-13) - assembled ESP32 option (DNP in FULL_MOD / GPS_ASM / GPSONLY_*)\n"
-    "11. Why not VBUS -> diode -> buck VIN: LMR51420 VIN UVLO rising is up to 4.5 V (SLUSEF6C 7.5); USB VBUS min\n"
-    "    4.75 V at the host (4.4 V at the device after cable drop) minus 0.3-0.45 V Schottky = 3.95-4.45 V -> buck\n"
-    "    would not start reliably. A separate LDO from VBUS is used instead.\n"
-    "12. Topology: two SOURCE-ONLY regulators in parallel on +3V3 (LMR51420 in PFM cannot sink; AP2112 cannot sink),\n"
-    "    each input isolated: D7 SS34 stops +3V3 / U5 body diode feeding the USB host; D1 stops VIN feeding the radio.\n"
-    "    USB only: U5 supplies +3V3; U1 back-feeds VIN through its HS body diode (~2.6 V < UVLO, U1 off, D1 blocks).\n"
-    "    Radio only: U1 supplies; +3V3 lifts VBUS_D to ~3.2 V through U5 in reverse (EN = VBUS_D stays high, U5 in\n"
-    "    reverse dropout, no regulation); D7 is reverse-biased -> toward J6 VBUS / a host only the SS34 reverse\n"
-    "    leakage flows (<= 0.5 mA at 25 C, more when hot): REQ-13 'no back-feed' holds to leakage level.\n"
-    "    Both: the higher regulator (3.25-3.35 V LDO vs 3.17-3.40 V buck) carries the load, the other idles; no\n"
-    "    current path between USB VBUS and DB15 in either direction. Switching either source causes no 3V3 gap.\n"
-    "13. U5 headroom: VIN = 4.4 V - 0.45 V (D7 at 0.4 A) = 3.95 V min; AP2112 dropout <= 0.4 V at 0.6 A -> 3.3 V OK at\n"
-    "    0.41 A peak (ESP32 TX + GNSS + SP3232E). Thermal (AP2112 DS: SOT-25 184 C/W): 0.41 A continuous at 4.65 V\n"
-    "    in = 0.55 W -> ~100 K rise (thermal shutdown 160 C) -> continuous USB-only load limit ~0.3 A at 25 C ambient;\n"
-    "    Wi-Fi TX peaks are short (avg ~0.15 A -> 0.2 W, +37 K). USB 2.0: 100 mA unconfigured / 500 mA configured;\n"
-    "    the ESP32-C3 USB-Serial-JTAG does not request 500 mA -> most hosts allow it, a strict host may limit it.\n"
-    "14. AP2112 foldback: 50 mA short current at VOUT = 0; a USB-only cold start must ramp +3V3 (C3-C5, C22 ~70 uF +\n"
-    "    module/U6 load) through the foldback region. Inrush at plug-in: +3V3 caps and, via the U1 body diode, the VIN\n"
-    "    caps (~0.6 mC total) exceed the USB 10 uF / 50 uC guideline; limited by the U5 current limit (hobby use).\n"
-    "15. D8 SMF5.0A clamps VBUS hot-plug ringing (cable L + C21 ceramic) toward AP2112 VIN abs max 6.5 V\n"
-    "    (D8 breakdown 6.4-7.0 V, then -0.3 V over D7); confirm on the scope. U4 VBUS pin is ESD only.\n"
-    "16. BRING-UP CHECKS (REQ-13): (a) USB-only cold start with the J4 GPS module or U6: +3V3 rises\n"
-    "    monotonic, ESP32 boots; (b) VBUS at U5 VIN on hot-plug (scope, < 6.5 V); (c) sustained Wi-Fi TX + GNSS on\n"
-    "    USB only: U5 case temperature, no thermal shutdown; (d) VBUS current at enumeration (host limit);\n"
-    "    (e) radio only, USB cable to an unpowered host: J6 VBUS voltage / current (D7 leakage, bleed R if needed).\n"
-    "17. FULL_MOD / GPS_ASM (SuperMini): D7/D8/C21/U5/C22 DNP; SuperMini USB back-feed rule (note 10) applies.\n"
-    "    Default Full-assembled with a SuperMini plugged by hand (R25-R31 removed): U5 may stay (source-only, note 12).",
-    118, 92, 1.27)
+s.text("J6 USB and radio power may be connected at the same time.", 118, 92, 1.27)
 
 # ======================= INTERFACE SHEET =======================
 s = it
-s.text("RS232 TRANSCEIVER - SP3232E (MAX3232 pin-compatible) @ 3.3 V", 84, 22, 2, True)
-s.text("GPS MODULE SOCKET (GY-NEO6MV2, user-supplied)", 12, 39.5, 1.5, True)
-s.text("ESP32-C3 SUPERMINI SOCKETS (user-supplied; USB-C up: J3 left, J2 right)", 12, 85.5, 1.5, True)
+s.text("RS232 TRANSCEIVER", 84, 22, 2, True)
+s.text("GPS MODULE SOCKET (GY-NEO6MV2)", 12, 39.5, 1.5, True)
+s.text("ESP32-C3 SUPERMINI SOCKETS (USB-C up)", 12, 85.5, 1.5, True)
 U2 = s.add("Interface_UART:MAX3232", "U2", "SP3232EEY-L/TR", 110, 60, ref_at=(112, 35, "left"), val_at=(112, 87, "left"),
            fields=P("Package_SO:TSSOP-16_4.4x5mm_P0.65mm", "SP3232EEY-L/TR", "MaxLinear", "C13482", "Basic",
                     "MAX3232ECPWR (TI)", "C11317", "JLC 199998",
@@ -388,7 +325,7 @@ s.wire(U2.pin("T2OUT"), (140, 66))
 s.hlabel("RS232_TX2", 140, 66, 0, "output")
 s.wire(U2.pin("R2IN"), (140, 74))
 s.hlabel("RS232_RX2", 140, 74, 0, "input")
-s.text("port 2 -> J5 (REQ-11)", 141, 76.5, 1.27)
+s.text("port 2 -> J5", 141, 76.5, 1.27)
 assert U2.pin("T2IN") == (94, 66) and U2.pin("R2OUT") == (94, 74)
 R5 = s.add("Device:R", "R5", "10k", 73, 66, 90, ref_at=(73, 63.8, "center"), val_at=(73, 68.2, "center"),
            fields=dict(R10K, Notes="T2IN pull-up (REQ-11): GPIO6 high-Z at reset/boot and absent in variant A -> port 2 idle mark"))
@@ -512,34 +449,18 @@ s.wire(J2.pin(4), (31, 122))
 s.label("GPS_TX", 31, 122)
 s.wire(J2.pin(5), (31, 124))
 s.label("ESP_TX", 31, 124)
-s.text(
-    "NOTES (RS232 / modules)\n"
-    "1. Channel 1 RX: DB15-7 radio TX (RS232) -> R1IN -> R1OUT (TTL) -> ESP32-C3 GPIO5 (UART RX).\n"
-    "   R1IN has internal ~5k pull-down: with radio absent R1OUT idles high. With ESP32 absent R1OUT drives only D6.\n"
-    "2. Channel 1 TX (R02, REQ-16): GPS TX (NMEA 9600, J4.3 or U6) -> GPS_TX -> ESP32 GPIO4 (UART RX); ESP32 GPIO3\n"
-    "   (UART TX) -> ESP_TX -> T1IN -> T1OUT -> DB15-15 radio RX. ESP32 GPIO10 -> GPS_RX -> GPS RX (J4.2 / U6) for\n"
-    "   GPS configuration. R2 10k holds T1IN at idle mark while the ESP32 boots or is absent. R20 0R (DNP) bridges\n"
-    "   GPS_TX -> T1IN ONLY in variants without an ESP32 (GPSONLY_*); never fitted with an ESP32 (two drivers).\n"
-    "   Firmware: the ESP32-C3 has 2 HW UARTs; radio RX (GPIO5) + radio TX (GPIO3), GPS (GPIO4/10) and port 2\n"
-    "   (GPIO6/7) need 3 -> one link runs as a software UART at 9600 baud. GPIO20/21 (U0) stay free (boot log).\n"
-    "3. Channel 2 = RS232 port 2 on J5 (REQ-11): ESP32 GPIO6 (UART TX) -> T2IN -> T2OUT -> J5-1 TX;\n"
-    "   J5-2 RX -> R2IN -> R2OUT -> ESP32 GPIO7 (UART RX). R5 10k holds T2IN high (GPIO6 high-Z at reset, absent in\n"
-    "   variant A) -> port 2 idles at mark. R2IN internal ~5k pull-down. C6-C9 = 0.1uF for 3.0-3.6 V VCC.\n"
-    "4. Data LEDs sink from the idle-high TTL line through 2.2k: off at idle, blink on data, ~0.6 mA load when low.\n"
-    "5. ESP32-C3 SuperMini is fed on its 3V3 pin from this board's buck; its 5V pin is NOT connected. R03: J2/J3/J4\n"
-    "   fitted by default with U3 / U6 (HW-074); plug a module only after removing its REMOVE FOR MODULE parts (REQ-21).\n"
-    "   Do not power the radio side while USB-C is plugged in (dual supply). Antenna end of module at board edge.\n"
-    "6. C13/C14 decouple the GPS socket supply (HW002-F04); C11/C12 the ESP32 socket supply.\n"
-    "7. SuperMini (local shop A0755) seen from component side, USB-C up: J2 5V..IO0 = RIGHT row, J3 IO5..IO21 = LEFT\n"
-    "   row, 15.24 mm apart (per sources, confirm on received part); antenna end opposite USB-C. GPS: Robotistan 12028.",
-    84, 96, 1.27)
+s.text("Before plugging a SuperMini into J2/J3: remove R25-R31.", 84, 96, 1.27)
+s.text("Before plugging a GY-NEO6MV2 into J4: remove FB1, R32, R33.", 84, 99, 1.27)
+s.text("Do not use a plugged SuperMini's own USB while the radio powers the board.", 84, 102, 1.27)
+s.text("Fit R20 only when no ESP32 is used.", 84, 105, 1.27)
 
 # ======================= CONNECTOR SHEET =======================
 s = cn
-s.text("RADIO CONNECTOR J1 - DA-15 male (to radio option port via 1:1 M/F cable)", 12, 22, 2, True)
+s.text("RADIO CONNECTOR (DA-15 MALE)", 12, 22, 2, True)
+s.text("To the radio option port with a 1:1 M/F cable.", 12, 26, 1.27)
 s.text("TEST PADS", 98, 46, 1.5, True)
-s.text("MECHANICAL / USER-SUPPLIED MODULES", 86, 76, 1.5, True)
-s.text("RS232 PORT 2 - J5 (REQ-11)", 12, 97, 1.5, True)
+s.text("MOUNTING HOLES AND PLUG-IN MODULES", 86, 76, 1.5, True)
+s.text("RS232 PORT 2", 12, 97, 1.5, True)
 J1 = s.add("Connector:DA15_Pins_MountingHoles", "J1", "DA-15 male R/A", 60, 70, ref_at=(58, 46, "left"),
            val_at=(58, 48, "left"),
            fields=P(PROJECT + ":DSUB-15_Male_Horizontal_XUNPU_D-SUB-DR-15PCG-AB",
@@ -571,7 +492,7 @@ R6 = s.add("Device:R", "R6", "0R", 68, 93, ref_at=(70, 92, "left"), val_at=(70, 
 s.pwr("GND", 68, 96)
 s.wire(R6.pin(2), (68, 96))
 s.pwr("PWR_FLAG", 74, 90)
-s.text("R6 = single-point GND-CHASSIS_GND bond near J1, removable", 71, 99, 1.27)
+s.text("R6: only GND-CHASSIS link", 71, 99, 1.27)
 for n in (3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14):
     s.nc(J1.pin(n))
 s.text("<- pin 2 = SW 13.2 V", 64, 79.3, 1.27)
@@ -592,7 +513,6 @@ s.add("Connector:TestPoint", "TP3", "GND", 130, 58, ref_at=(131.5, 53, "left"), 
 s.wire((130, 58), (130, 60))
 s.pwr("GND", 130, 60)
 # R03 HW-086 (REQ-25): TP4-TP9 / TP12 removed; one PCB test group TP1 VIN, TP2 3V3, TP3 GND, TP10 TX0, TP11 RX0
-s.text("Test group: TP1 VIN, TP2 3V3, TP3 GND (GND of the group), TP10 TX0 / TP11 RX0 (ESP32 page)", 102, 66, 1.27)
 J5 = s.add("Connector:Conn_01x03_Pin", "J5", "RS232 port 2", 36, 104, ref_at=(30, 100.2, "left"), val_at=(30, 109, "left"),
            fields=P("Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical", "2.54-1*3P", "BOOMELE", "C49257",
                     "Extended", "HX PZ2.54-1x3P ZZ (hanxia)", "C32713269", "JLC 412899",
@@ -605,7 +525,7 @@ s.wire(J5.pin(2), (56, 104))
 s.hlabel("RS232_RX2", 56, 104, 0, "output")
 s.wire(J5.pin(3), (46, 106))
 s.pwr("GND", 46, 106)
-s.text("1 TX out / 2 RX in / 3 GND (board side;\nPC needs null-modem TX<->RX crossover)", 50, 107.5, 1.27)
+s.text("1 TX out, 2 RX in, 3 GND.\nTo a PC: use a crossed (TX<->RX) cable.", 50, 107.5, 1.27)
 for i, x in enumerate((90, 102, 114, 126), 1):
     h = s.add("Mechanical:MountingHole_Pad", "H%d" % i, "M3", x, 82, in_bom=False, ref_at=(x + 2, 81, "left"),
           val_at=(x + 2, 83, "left"),
@@ -627,22 +547,12 @@ s.add(PROJECT + ":Module_UserSupplied", "M2", "GY-NEO6MV2", 126, 106, dnp=True, 
                     ds="https://www.u-blox.com/en/product/neo-6-series",
                     notes="USER-SUPPLIED - hand assembly; DNP in PCBA BOM, not in PnP (DFM-16)", lifecycle="n/a",
                     dropin="-")))
-s.text(
-    "NOTES\n"
-    "1. J1 shell (SH), J6 USB-C shell (ESP32 sheet, HW-093) and H1-H4 (M3 PTH) on CHASSIS_GND = perimeter ring (G0.5 PCB-1);\n"
-    "   R6 0R bonds it to GND at one point (the only GND-CHASSIS_GND bond).\n"
-    "2. Unused DB15 pins 3-6, 8-14 not connected. VIN_RAW = DB15-2 before fuse (power symbol, PWR_FLAG here).\n"
-    "3. TP1-TP3, TP10, TP11 (REQ-25): 1.5x1.5 mm SMD probe pads, top side, no BOM line. J1 / J5 pins are the RS232 probe points.\n"
-    "4. M1/M2 are BOM-only placeholders for the user-supplied modules (variants FULL_MOD / GPS_ASM / ESP_ASM / GPSONLY_MOD).\n"
-    "5. J5 RS232 levels (+-5.5 V); port 2 idles at mark when ESP32 absent (GPSONLY_*). J5 TX/RX are board-side\n"
-    "   names: a PC / USB-RS232 adapter needs a null-modem (TX<->RX crossover) cable (F-302).",
-    12, 116, 1.27)
 
 # ======================= ESP32 (ASSEMBLED) SHEET - R02 (HW-045, REQ-12/13) =======================
 s = es
-s.text("ESP32-C3-MINI-1 (assembled by default; J2/J3 sockets fitted too - plug a SuperMini only after REMOVE FOR MODULE)", 12, 22, 2, True)
-s.text("USB-C (device, USB 2.0 FS) + ESD", 30, 40, 1.5, True)
-s.text("RESET / EN (RC 10k / 1uF)", 66, 28, 1.5, True)
+s.text("ESP32-C3-MINI-1", 12, 22, 2, True)
+s.text("USB-C + ESD", 30, 40, 1.5, True)
+s.text("RESET", 66, 28, 1.5, True)
 # HW-060 (HW058-09): -N4 is NRND (DS v2.2 Table 1-1, since v1.5 2024-06-05) -> -H4X (Recommended, JLC C41349510)
 U3 = s.add(PROJECT + ":ESP32-C3-MINI-1", "U3", 'ESP32-C3-MINI-1-H4X', 120, 62, ref_at=(108, 39.5, "left"),
            val_at=(118.5, 83, "right"),
@@ -715,7 +625,7 @@ for nm, net, shape, ref in ISO_U3[3:]:
     pt = U3.pin(nm)
     s.wire(pt, (136, pt[1]))
     s.label("U3_" + nm, 136, pt[1])
-s.text("REMOVABLE ISOLATION - REMOVE FOR MODULE (REQ-21)", 112, 90, 1.5, True)
+s.text("REMOVE FOR MODULE (R25-R31)", 112, 90, 1.5, True)
 for i, (nm, net, shape, ref) in enumerate(sorted(ISO_U3, key=lambda t: int(t[0][2:]))):
     y = 96 + 6 * i
     r = s.add("Device:R", ref, "0R", 126, y, 90, ref_at=(126, y - 1.9, "center"), val_at=(126, y + 1.9, "center"),
@@ -726,19 +636,7 @@ for i, (nm, net, shape, ref) in enumerate(sorted(ISO_U3, key=lambda t: int(t[0][
     s.label("U3_" + nm, 114, y)
     s.wire(r.pin(2), (140, y))
     s.hlabel(net, 140, y, 0, {"output": "output", "input": "input"}[shape])
-s.text("U3 side -> shared nets; all 0R 0603 (C21189), next to U3", 112, 131.5, 1.27)
-s.text(
-    "REMOVE FOR MODULE (silkscreen list U3 block):\n"
-    "R25 R26 R27 R28 R29 R30 R31\n"
-    "\n"
-    "Remove these 7 parts before plugging an ESP32-C3\n"
-    "SuperMini into J2/J3: U3 is then unpowered and has\n"
-    "no link to +3V3 or any shared net (no back-feed\n"
-    "through its I/O ESD diodes). All U3 strap / EN\n"
-    "pull-ups sit on +3V3_ESP behind R25.\n"
-    "USB-C J6 / U4 / D7 / D8 / U5 LDO may stay: J6\n"
-    "then only feeds +3V3 through U5 (source-only OR,\n"
-    "Power note 12); remove D7 to disable it.", 156, 94, 1.27)
+s.text("Before plugging a SuperMini into J2/J3: remove R25-R31.", 112, 131.5, 1.27)
 # U0TXD/U0RXD probe pads (boot log, UART download fallback)
 TPF2 = {"Footprint": "TestPoint:TestPoint_Pad_1.5x1.5mm", "Description": "SMD probe pad 1.5x1.5 mm (no BOM part)"}
 s.wire(U3.pin("TXD0/IO21"), (140, 54))
@@ -825,33 +723,13 @@ s.label("USB_ESD_D-", 77, 68)
 s.label("USB_ESD_D+", 77, 70)
 s.label("ESP_D-", 100, 66)
 s.label("ESP_D+", 100, 70)
-s.text("R15/R16 0R (D-/D+ series)", 88, 74.5, 1.27)
-s.text("USB D+/D- pair: USB 2.0 Full Speed 12 Mbit/s,\n90 ohm diff nominal, net class USB (DIF-08: FS,\n"
-       "< 50 mm -> coupled pair, no controlled impedance)", 50, 96, 1.27)
-s.text(
-    "NOTES (assembled ESP32, REQ-12/REQ-13) - ESP32-C3-MINI-1 datasheet v2.2 (Espressif)\n"
-    "1. U3 fitted in the default Full-assembled and ESP_ASM; SuperMini sockets J2/J3 in FULL_MOD / GPS_ASM\n"
-    "   (or by hand after removing R25-R31, REQ-20/21); no ESP32 in GPSONLY_*.\n"
-    "   U3 uses the SuperMini GPIOs: GPIO5 = UART RX from R1OUT (ESP_RX), GPIO6/7 = port 2 TX2/RX2\n"
-    "   (REQ-11), GPIO4 = UART RX from the GPS (GPS_TX), GPIO3 = UART TX -> T1IN radio RX (ESP_TX), GPIO10 = GPS RX\n"
-    "   (GPS_RX, REQ-16). 3 serial links on 2 HW UARTs -> one is a software UART (9600). GPIO20/21 free (boot log).\n"
-    "   U3 reaches the shared nets only through R26-R31 and +3V3 only through R25 (REQ-21). GPIO0/GPIO1 unused (NC).\n"
-    "2. Strapping (DS 4, Table 4-3): GPIO9 R10 10k pull-up + SW2 BOOT to GND (0 = download); GPIO8 R11 10k pull-up\n"
-    "   (must be 1 for download); GPIO2 R12 10k pull-up (recommended). EN: R9 10k + C20 1 uF (DS 9) + SW1 RESET.\n"
-    "3. Programming / debug: native USB-Serial-JTAG on GPIO18 (D-) / GPIO19 (D+) via J6 USB-C; hold BOOT, tap RESET\n"
-    "   for download mode. U0TXD/U0RXD (boot log) on TP10/TP11. CC1/CC2 5.1k Rd each = USB device, 5 V only.\n"
-    "4. U4 USBLC6-2SC6 at the connector (ESD on D+/D-/VBUS); J6 shell (SH) on CHASSIS_GND (ring; GND only via R6, HW-093).\n"
-    "   USB pair segments USB_D+/-, USB_ESD_D+/-, ESP_D+/- = net class USB (diff pair, 90 ohm nominal).\n"
-    "5. VBUS powers the board through D7 + U5 LDO (+ D8 TVS) on the Power sheet (REQ-13, notes 11-16 there); radio\n"
-    "   and USB may be connected together (no back-feed beyond D7 leakage).\n"
-    "6. Antenna: U3 antenna end at a board edge, copper keep-out both layers (footprint zone), no parts/traces\n"
-    "   under the antenna; RS232 and buck away from the antenna (RF-B, PCB notes).",
-    12, 102, 1.27)
+s.text("R15, R16: 0R\nUSB D+/D-: 90 ohm diff", 88, 74.5, 1.27)
+s.text("Programming over USB-C (J6). Download mode: hold BOOT, tap RESET.", 12, 102, 1.27)
 
 # ======================= GNSS (ASSEMBLED) SHEET - R02 (HW-045, REQ-14) =======================
 s = gn
-s.text("ATGM336H-5N GNSS (assembled by default; J4 socket fitted too - plug a GY-NEO6MV2 only after REMOVE FOR MODULE)", 12, 22, 2, True)
-s.text("ACTIVE-ANTENNA BIAS + RF (50 ohm) -> u.FL", 110, 40, 1.5, True)
+s.text("GNSS RECEIVER (ATGM336H-5N)", 12, 22, 2, True)
+s.text("ANTENNA SUPPLY + RF", 110, 40, 1.5, True)
 U6 = s.add(PROJECT + ":ATGM336H-5N", "U6", "ATGM336H-5NR32", 100, 64, ref_at=(88, 46.5, "left"), val_at=(112, 46.5, "right"),
            fields=P("RF_GPS:ublox_MAX", "ATGM336H-5NR32", "ZHONGKEWEI", "C5117921", "Extended",
                     "ATGM336H-5N71 (ZHONGKEWEI) C2940946 / MAX-M10S-00B (u-blox) C4153167", "C2940946", "JLC 3415",
@@ -921,14 +799,8 @@ R32 = s.add("Device:R", "R32", "0R", 46, 72, 90, ref_at=(46, 73.9, "center"), va
                                    "R20); remove with FB1 / R33 when a GY-NEO6MV2 is plugged into J4"), **V_GPS)
 s.wire(R32.pin(1), (38, 72))
 s.hlabel("GPS_TX", 38, 72, 180, "output")
-s.text("NMEA 9600 -> ESP32 GPIO4 (REQ-16; R20 bypass to T1IN\nonly without ESP32); shared with J4 pin 3 / pin 2", 34, 78.5, 1.27)
-s.text(
-    "REMOVE FOR MODULE (silkscreen list U6 block):\n"
-    "FB1 R32 R33\n"
-    "Remove these 3 parts before plugging a GY-NEO6MV2\n"
-    "into J4: U6 is then unpowered and has no link to\n"
-    "+3V3 or GPS_TX / GPS_RX. VCC_RF / antenna bias\n"
-    "(R19, L2, J7) is fed from U6 itself: no other path.", 12, 30, 1.27)
+s.text("NMEA, 9600 baud", 34, 78.5, 1.27)
+s.text("Before plugging a GY-NEO6MV2 into J4:\nremove FB1, R32, R33.", 12, 30, 1.27)
 for pin in (13, 15, 16, 17, 18):
     s.nc(U6.pin(pin))
 s.wire(U6.pin("GND"), (100, 80))
@@ -983,29 +855,9 @@ J7 = s.add("Connector:Conn_Coaxial", "J7", "u.FL", 150, 72, ref_at=(150, 67, "ce
 assert J7.pin(1) == (146, 72), J7.pin(1)
 s.wire(J7.pin(2), (150, 80))
 s.pwr("GND", 150, 80, hide_val=True)
-s.text("50 ohm GCPW: 1.2 mm / 0.2 mm gap on 1.6 mm FR-4 (est.),\nas short as possible (< 10 mm), RF-03..07", 112, 84, 1.27)
-s.text(
-    "NOTES (assembled GNSS, REQ-14) - ZHONGKEWEI ATGM336H-5NR32 user manual v1.0 (2020-07-30)\n"
-    "1. U6 fitted in the default Full-assembled, GPS_ASM, GPSONLY_ASM; GY-NEO6MV2 on J4 in FULL_MOD / ESP_ASM /\n"
-    "   GPSONLY_MOD (or by hand after removing FB1 / R32 / R33, REQ-20/21).\n"
-    "   REQ-16: U6 TXD -> GPS_TX -> ESP32 GPIO4 (like J4 pin 3); ESP32 GPIO10 -> GPS_RX -> U6 RXD (like J4 pin 2),\n"
-    "   R22 idles RXD high. Without ESP32 (GPSONLY_*) R20 bridges GPS_TX to T1IN. Never two drivers on GPS_TX.\n"
-    "2. VCC = +3V3_GNSS behind FB1 + C23 10 uF / C24 100 nF (ref. 2.7.1; ripple < 50 mVpp, 2.8). R17 / R22 / R21 on\n"
-    "   +3V3_GNSS too, so removing FB1 / R32 / R33 leaves U6 unpowered and off every shared net (REQ-21).\n"
-    "   VBAT (pin 6) tied to VCC: no backup battery (REQ-14). Pin 7 reserved on the ATGM336H -> floating; R21 (DNP)\n"
-    "   would feed VCC_IO for an unverified u-blox MAX-M10S alternate only. VCC 3.3 V +-10 % (ZKW 2.4).\n"
-    "3. ON/OFF (pin 5, active-low shutdown) held high by R17; nRESET (pin 9) open (manual: leave floating if unused);\n"
-    "   1PPS (pin 4) open (REQ-25, no probe pad). Pins 13/15/18 reserved, 16/17 = RXD1/TXD1 (2nd UART, unused) - all open.\n"
-    "4. Antenna bias: module VCC_RF (pin 14, 3.3 V) has an internal 50 mA short-circuit limit and open/short\n"
-    "   detection (GPTXT ANTENNA OK/OPEN/SHORT) - this is the REQ-14 limiter. R19 10R = bias enable / sense only\n"
-    "   -> C27 bypass -> L2 27 nH choke -> antenna side of the RF line -> J7 centre pin. Passive antennas also work\n"
-    "   (DC-open patch: no current; DC-shorted antenna: remove R19). RF_IN is DC-blocked inside the module (ref.\n"
-    "   2.7.1 feeds VCC_RF straight into RF_IN through 47 nH; L2 = 27 nH because 47 nH is above its SRF at L1).\n"
-    "5. RF-07 pi network C26 / R18 0R / C25 (shunts DNP) next to J7; 50 ohm GCPW from J7 to U6 pin 11, solid GND\n"
-    "   below, via fence; keep the buck (SW node, L1) and the ESP32 antenna away. RF not measured (RF-09).",
-    12, 96, 1.27)
+s.text("RF line: 50 ohm.\nRemove R19 for a DC-shorted passive antenna.", 112, 84, 1.27)
 # R02 (user 2026-12-01): user-supplied antenna items for the assembled-GNSS variants (BOM-only, no pins / footprint)
-s.text("USER-SUPPLIED ANTENNA (Full-assembled / GPS_ASM / GPSONLY_ASM)", 120, 96, 1.5, True)
+s.text("USER-SUPPLIED ANTENNA", 120, 96, 1.5, True)
 s.add(PROJECT + ":Module_UserSupplied", "M3", "Taoglas AA.162.301111", 135, 104, ref_at=(128, 100.5, "left"),
       val_at=(135, 104, "center"), **V_GPS,
       fields=dict(P("", "AA.162.301111", "Taoglas", "", "USER-SUPPLIED", "-", "", "DigiKey / Mouser",

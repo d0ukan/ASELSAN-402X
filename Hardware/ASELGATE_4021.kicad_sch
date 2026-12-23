@@ -513,139 +513,6 @@
 			)
 		)
 	)
-	(text "TOP LEVEL - BLOCK DIAGRAM (one sheet symbol per functional sheet)"
-		(exclude_from_sim no)
-		(at 15.24 19.05 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
-			)
-			(justify left top)
-		)
-		(uuid "7deed88d-7172-471c-8620-ce13fcac86b9")
-	)
-	(text "Solid wires = interface nets through sheet pins (hierarchical ports); the net name is the global label on the link.\nDashed arrows = power flow; rails connect through global power symbols on each sheet (SCH-10), not through ports.\nCover and Contents (top right) are documentation sheets without ports (pages 1 and 2)."
-		(exclude_from_sim no)
-		(at 15.24 24.13 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "66b2a9fb-ee22-495f-b2df-e388a45b52ca")
-	)
-	(text "U3 ESP32-C3-MINI-1, J6 USB-C + U4 ESD,\nSW1 RESET / SW2 BOOT, straps R9-R12,\nTP10/TP11 (USB LDO U5: Power)\nremovable: R25 3V3, R26-R31 signals"
-		(exclude_from_sim no)
-		(at 205.105 106.68 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "0a9faded-4772-46f4-8c7c-37a358df22e6")
-	)
-	(text "U6 ATGM336H-5N, R19/L2 antenna bias,\nR18/C25/C26 pi, J7 u.FL, R21/R22\nremovable: FB1 VCC, R32/R33 TXD/RXD"
-		(exclude_from_sim no)
-		(at 205.105 137.16 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "02f0a4fc-2bbe-4a58-8a58-44d7ee797c40")
-	)
-	(text "J1 DA-15 male (radio option port):\n pin 2 SW 13.2 V, 7 TX, 15 RX, 1 GND\nJ5 RS232 port 2 (TX, RX, GND)\nR6 0R GND-CHASSIS_GND bond, H1-H4\nTP1-TP3 (VIN, 3V3, GND); M1/M2 BOM items"
-		(exclude_from_sim no)
-		(at 32.385 48.26 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "c13e9c87-83f1-461e-86e9-2fc83dfef83e")
-	)
-	(text "F1 0.5 A PTC fuse -> D1 SS34 -> VIN\nD2 SMAJ18A input TVS\nU1 LMR51420 1.1 MHz buck -> +3V3\n (<= 0.5 A; L1 3.3 uH, C3-C5 3x22 uF)\nD4 power LED"
-		(exclude_from_sim no)
-		(at 118.745 48.26 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "85bd40a2-3401-4dea-a941-244a7bb9e3b0")
-	)
-	(text "U2 SP3232E RS232 transceiver @ 3.3 V\n ch1: ESP32 GPIO3 -> radio RX (GPS via\n      ESP32 GPIO4), radio TX -> GPIO5\n ch2: ESP32 GPIO6/7 <-> J5 port 2\nJ4 GY-NEO6MV2 socket\nJ2/J3 ESP32-C3 SuperMini sockets\nD5 GPS / D6 RADIO data LEDs"
-		(exclude_from_sim no)
-		(at 205.105 48.26 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "b9c32710-19e6-4155-93e9-0da338e10a61")
-	)
-	(text "+3V3 and VIN also reach the test pads TP2 / TP1 on Connector & Test; GND is common to all sheets."
-		(exclude_from_sim no)
-		(at 30.48 100.965 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "89ed2539-b989-442a-ae72-c32f67ee6bb1")
-	)
-	(text "INTERFACE NETS (SCH-09: one name per net)"
-		(exclude_from_sim no)
-		(at 15.24 107.95 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "addfb02d-7952-4697-9044-3a1b251cdc55")
-	)
-	(text "RADIO_TX_232\nRADIO_RX_232\nRS232_TX2\nRS232_RX2\nVIN_RAW\nVIN\n+3V3\nVBUS\nESP_RX/TX2/RX2\nESP_TX\nGPS_TX\nGPS_RX\nGND / CHASSIS_GND"
-		(exclude_from_sim no)
-		(at 15.24 110.49 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "95ce215a-9213-4a1e-8825-f31d693fa53e")
-	)
-	(text "J1-7 radio TX (RS232) -> U2 R1IN (ch1 RX)\nU2 T1OUT (ch1 TX) -> J1-15 radio RX (RS232)\nU2 T2OUT (ch2 TX) -> J5-1 port 2 TX out\nJ5-2 port 2 RX in -> U2 R2IN (ch2 RX)\npower symbol: J1-2 SW 13.2 V -> F1 PTC fuse\npower symbol: after D1 -> U1 (VIN, EN), D2, C1/C15/C16/C2, TP1\npower symbol: U1 (+ U5 USB LDO) -> U2, J4, J2/J3, R25 -> +3V3_ESP (U3), FB1 -> +3V3_GNSS (U6), LEDs, TP2\npower symbol (R02): J6 USB-C -> U4, D7 -> U5 LDO (assembled ESP32 option)\nU2 R1OUT / T2IN / R2OUT <-> SuperMini J3 or U3 GPIO5/6/7 via R28-R30 (one fitted)\nESP32 GPIO3 (J2 IO3 / U3 via R26) -> U2 T1IN (ch1 TX), R2 pull-up (REQ-16)\nJ4 pin 3 or U6 TXD via R32 -> ESP32 GPIO4 (J2 IO4 / U3 via R27), D5; R20 (DNP) -> T1IN\nESP32 GPIO10 (J3 IO10 / U3 via R31) -> J4 pin 2 or U6 RXD via R33 (R22 pull-up on U6 side)\npower symbols: common ground / J1 shell + H1-H4, bonded by R6 0R"
-		(exclude_from_sim no)
-		(at 38.1 110.49 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "018c8e88-519a-4504-874d-6c4aa5ee06b0")
-	)
-	(text "POWER TREE (SCH-03)\nDB15-2 SW 13.2 V (11-15 V, radio limit 1 A) -> F1 PTC 0.5 A -> D1 SS34 -> VIN (10.45-14.65 V), D2 SMAJ18A TVS\nVIN -> U1 LMR51420YDDCR (2 A rated, 1.1 MHz), L1 3.3 uH, Cout 3x22 uF -> +3V3 3.267 V nominal, ripple < 10 mVpp,\n       worst-case DC 3.166..3.404 V within REQ-02 +-5 %; internal 4 ms soft start, no sequencing needed\n+3V3 loads: ESP32-C3 (SuperMini or U3 MINI-1) <= 350 mA peak (Wi-Fi TX), GPS: NEO-6M module ~50 mA or U6\n            ATGM336H < 26 mA + active antenna <= 50 mA (limit; typ 10-20 mA), VCC 3.3 V +-10 %; SP3232E ~1 mA +\n            RS232 loads 2 x ~1.5 mA, LEDs 3 x 0.6 mA -> ~0.43 A peak, ~0.18 A avg (one ESP32 + one GPS)\nMargin: regulator 2 A, L1 Isat 6 A vs ~1.0 A peak incl. ripple. Input ~0.2 A peak at 11 V (eta >= 80 %).\nR02 USB: J6 VBUS 5 V (D8 TVS) -> D7 SS34 -> U5 AP2112K-3.3 (600 mA, ~0.3 A continuous thermal) -> +3V3,\n         source-only OR with U1 (Power notes 11-17)."
-		(exclude_from_sim no)
-		(at 15.24 142.24 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "02510558-b83e-479b-a340-13e6667f7423")
-	)
 	(polyline
 		(pts
 			(xy 82.28 53.34)
@@ -668,17 +535,6 @@
 			(type solid)
 		)
 		(uuid "55a3f7b5-3028-4c91-bf43-b909e219608b")
-	)
-	(text "VIN_RAW (power)"
-		(exclude_from_sim no)
-		(at 99.06 52.34 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify bottom)
-		)
-		(uuid "7e75d0e1-dc47-42b5-93ac-d40e29d0aa68")
 	)
 	(polyline
 		(pts
@@ -703,7 +559,153 @@
 		)
 		(uuid "b926633e-acd3-4f92-b722-9bdc7726dc61")
 	)
-	(text "+3V3 (power)"
+	(text "BLOCK DIAGRAM"
+		(exclude_from_sim no)
+		(at 15.24 19.05 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "1dbb144d-0cf5-47d4-bbde-838fe8b1dc23")
+	)
+	(text "Solid lines = signals, dashed arrows = power."
+		(exclude_from_sim no)
+		(at 15.24 24.13 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "93613340-0b9a-4ec1-a30b-fa39931b6210")
+	)
+	(text "U3 ESP32-C3-MINI-1\nJ6 USB-C, U4 ESD\nSW1 RESET, SW2 BOOT"
+		(exclude_from_sim no)
+		(at 205.105 106.68 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "10260db6-f463-470d-9399-c3ca882461a7")
+	)
+	(text "U6 ATGM336H-5N\nJ7 antenna (u.FL)"
+		(exclude_from_sim no)
+		(at 205.105 137.16 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "ea32000a-ca58-468c-b159-05ff6e65f6e9")
+	)
+	(text "J1 radio connector (DA-15)\nJ5 RS232 port 2\nTP1-TP3 test pads"
+		(exclude_from_sim no)
+		(at 32.385 48.26 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "d43d8980-86d0-42a9-85bc-8340a55d456d")
+	)
+	(text "F1, D1, D2 input protection\nU1 buck 3.3 V\nU5 LDO 3.3 V (USB)\nD4 power LED"
+		(exclude_from_sim no)
+		(at 118.745 48.26 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "437386c8-52e7-49a6-bcc6-37cb9e594bc1")
+	)
+	(text "U2 RS232 transceiver\nJ4 GPS module socket\nJ2/J3 SuperMini sockets\nD5/D6 data LEDs"
+		(exclude_from_sim no)
+		(at 205.105 48.26 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "46c3752c-a16e-473d-8f10-b5d43e23755f")
+	)
+	(text "INTERFACE NETS"
+		(exclude_from_sim no)
+		(at 15.24 107.95 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "8f3c9d52-9382-40ae-962c-96243badce62")
+	)
+	(text "RADIO_TX_232\nRADIO_RX_232\nRS232_TX2\nRS232_RX2\nESP_RX\nESP_TX\nESP_RX2\nESP_TX2\nGPS_TX\nGPS_RX"
+		(exclude_from_sim no)
+		(at 15.24 111.76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "505b263a-ce66-4546-9753-5d1b81306503")
+	)
+	(text "J1-7 (radio TX) -> U2\nU2 -> J1-15 (radio RX)\nU2 -> J5-1\nJ5-2 -> U2\nU2 -> ESP32 GPIO5 (from radio)\nESP32 GPIO3 -> U2 (to radio)\nU2 -> ESP32 GPIO7 (port 2)\nESP32 GPIO6 -> U2 (port 2)\nGPS -> ESP32 GPIO4\nESP32 GPIO10 -> GPS"
+		(exclude_from_sim no)
+		(at 34.29 111.76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "e3a3bdba-4d84-4b90-8c68-3ad79cae38df")
+	)
+	(text "POWER TREE"
+		(exclude_from_sim no)
+		(at 106.68 107.95 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "74bb0abc-742c-4f20-ba93-8baedcfe571e")
+	)
+	(text "Radio J1-2, 11-15 V -> F1 0.5 A -> D1 -> VIN\nVIN -> U1 buck, 2 A -> +3V3\nUSB J6, 5 V -> D7 -> U5 LDO, 0.6 A -> +3V3\n+3V3 -> R25 -> +3V3_ESP (U3)\n+3V3 -> FB1 -> +3V3_GNSS (U6)\n+3V3 load: 0.43 A peak, 0.18 A average"
+		(exclude_from_sim no)
+		(at 106.68 111.76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "7577a222-5bc5-4805-8e1b-378855fce0e9")
+	)
+	(text "VIN_RAW"
+		(exclude_from_sim no)
+		(at 99.06 52.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify bottom)
+		)
+		(uuid "c967428d-04c4-40ad-970d-991149772a94")
+	)
+	(text "+3V3"
 		(exclude_from_sim no)
 		(at 185.42 52.34 0)
 		(effects
@@ -712,7 +714,7 @@
 			)
 			(justify bottom)
 		)
-		(uuid "28729aa5-72d5-4029-a965-6d032c70ca9a")
+		(uuid "b29eb2e9-742a-4933-94a3-9cd49bfd5722")
 	)
 	(sheet
 		(at 218.44 17.78)

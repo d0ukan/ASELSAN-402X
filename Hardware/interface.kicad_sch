@@ -3118,42 +3118,6 @@
 		)
 		(uuid "3d025c44-92c8-42cf-a2b1-52193b790b9b")
 	)
-	(text "RS232 TRANSCEIVER - SP3232E (MAX3232 pin-compatible) @ 3.3 V"
-		(exclude_from_sim no)
-		(at 106.68 27.94 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
-			)
-			(justify left top)
-		)
-		(uuid "28070933-593c-46d8-be8b-035f4231405a")
-	)
-	(text "GPS MODULE SOCKET (GY-NEO6MV2, user-supplied)"
-		(exclude_from_sim no)
-		(at 15.24 50.165 0)
-		(effects
-			(font
-				(size 1.5 1.5)
-				(bold yes)
-			)
-			(justify left top)
-		)
-		(uuid "f4be44fc-e0ab-49e5-95ce-c7e9906c9569")
-	)
-	(text "ESP32-C3 SUPERMINI SOCKETS (user-supplied; USB-C up: J3 left, J2 right)"
-		(exclude_from_sim no)
-		(at 15.24 108.585 0)
-		(effects
-			(font
-				(size 1.5 1.5)
-				(bold yes)
-			)
-			(justify left top)
-		)
-		(uuid "4431cbb1-e572-4640-8471-cfce5214def9")
-	)
 	(text "to DB15-15 (radio RX)"
 		(exclude_from_sim no)
 		(at 200.66 81.915 0)
@@ -3176,7 +3140,43 @@
 		)
 		(uuid "965b66fc-8791-4aae-845f-14418e01abc5")
 	)
-	(text "port 2 -> J5 (REQ-11)"
+	(text "RS232 TRANSCEIVER"
+		(exclude_from_sim no)
+		(at 106.68 27.94 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "e212a733-b81a-4aab-9704-81bf5a956464")
+	)
+	(text "GPS MODULE SOCKET (GY-NEO6MV2)"
+		(exclude_from_sim no)
+		(at 15.24 50.165 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "f2efd3f8-8ba7-41b5-a3e5-1fe988f7c292")
+	)
+	(text "ESP32-C3 SUPERMINI SOCKETS (USB-C up)"
+		(exclude_from_sim no)
+		(at 15.24 108.585 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "a1aee42f-dd62-439d-8ec2-15a76ffcaf93")
+	)
+	(text "port 2 -> J5"
 		(exclude_from_sim no)
 		(at 179.07 97.155 0)
 		(effects
@@ -3185,9 +3185,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "d021cfbc-8c0c-4558-b094-b42663a08368")
+		(uuid "4b509295-b2c0-4af9-8a38-d20a52f3c827")
 	)
-	(text "NOTES (RS232 / modules)\n1. Channel 1 RX: DB15-7 radio TX (RS232) -> R1IN -> R1OUT (TTL) -> ESP32-C3 GPIO5 (UART RX).\n   R1IN has internal ~5k pull-down: with radio absent R1OUT idles high. With ESP32 absent R1OUT drives only D6.\n2. Channel 1 TX (R02, REQ-16): GPS TX (NMEA 9600, J4.3 or U6) -> GPS_TX -> ESP32 GPIO4 (UART RX); ESP32 GPIO3\n   (UART TX) -> ESP_TX -> T1IN -> T1OUT -> DB15-15 radio RX. ESP32 GPIO10 -> GPS_RX -> GPS RX (J4.2 / U6) for\n   GPS configuration. R2 10k holds T1IN at idle mark while the ESP32 boots or is absent. R20 0R (DNP) bridges\n   GPS_TX -> T1IN ONLY in variants without an ESP32 (GPSONLY_*); never fitted with an ESP32 (two drivers).\n   Firmware: the ESP32-C3 has 2 HW UARTs; radio RX (GPIO5) + radio TX (GPIO3), GPS (GPIO4/10) and port 2\n   (GPIO6/7) need 3 -> one link runs as a software UART at 9600 baud. GPIO20/21 (U0) stay free (boot log).\n3. Channel 2 = RS232 port 2 on J5 (REQ-11): ESP32 GPIO6 (UART TX) -> T2IN -> T2OUT -> J5-1 TX;\n   J5-2 RX -> R2IN -> R2OUT -> ESP32 GPIO7 (UART RX). R5 10k holds T2IN high (GPIO6 high-Z at reset, absent in\n   variant A) -> port 2 idles at mark. R2IN internal ~5k pull-down. C6-C9 = 0.1uF for 3.0-3.6 V VCC.\n4. Data LEDs sink from the idle-high TTL line through 2.2k: off at idle, blink on data, ~0.6 mA load when low.\n5. ESP32-C3 SuperMini is fed on its 3V3 pin from this board's buck; its 5V pin is NOT connected. R03: J2/J3/J4\n   fitted by default with U3 / U6 (HW-074); plug a module only after removing its REMOVE FOR MODULE parts (REQ-21).\n   Do not power the radio side while USB-C is plugged in (dual supply). Antenna end of module at board edge.\n6. C13/C14 decouple the GPS socket supply (HW002-F04); C11/C12 the ESP32 socket supply.\n7. SuperMini (local shop A0755) seen from component side, USB-C up: J2 5V..IO0 = RIGHT row, J3 IO5..IO21 = LEFT\n   row, 15.24 mm apart (per sources, confirm on received part); antenna end opposite USB-C. GPS: Robotistan 12028."
+	(text "Before plugging a SuperMini into J2/J3: remove R25-R31."
 		(exclude_from_sim no)
 		(at 106.68 121.92 0)
 		(effects
@@ -3196,7 +3196,40 @@
 			)
 			(justify left top)
 		)
-		(uuid "24b55624-2021-4c00-8225-2d3678daa389")
+		(uuid "5d9755f6-12e9-4d2d-9a71-3abbf439ebe0")
+	)
+	(text "Before plugging a GY-NEO6MV2 into J4: remove FB1, R32, R33."
+		(exclude_from_sim no)
+		(at 106.68 125.73 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "7429febd-7bf7-47e7-ac17-9130ec16070d")
+	)
+	(text "Do not use a plugged SuperMini's own USB while the radio powers the board."
+		(exclude_from_sim no)
+		(at 106.68 129.54 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "43cad0e1-8351-4739-a4d5-7b90d040f706")
+	)
+	(text "Fit R20 only when no ESP32 is used."
+		(exclude_from_sim no)
+		(at 106.68 133.35 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "3c6e3288-82e0-4c9b-b8f7-2eccdaf6c913")
 	)
 	(symbol
 		(lib_id "Interface_UART:MAX3232")
