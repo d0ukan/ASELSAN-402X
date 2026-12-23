@@ -2084,3 +2084,27 @@ User: too much writing on the schematic. Long notes moved to `docs/Schematic-Not
 | ERC / DRC with parity vs ea270c1 | ERC 0; DRC same 8 + 4 documented items, 0 unconnected |
 
 Open (cosmetic, older than this task): symbol field text touches at TP10/TP11, R13/R14, M3/W1.
+
+## HW-100 / HW-101 independent delta reviews: R03 158f140 vs ea270c1 (HW-099, text only)
+
+| Check | HW-100 (Opus) | HW-101 (Sonnet) |
+| :--- | :--- | :--- |
+| Non-text schematic objects incl. fields, DNP, variants, UUIDs | identical | identical |
+| Netlists and variant BOMs (default + 5 variants) | identical | identical |
+| ERC / DRC with parity | 0 / same 8 + 4 documented, 0 unconnected | same |
+| `.kicad_pcb`, `.kicad_pro`, `.kicad_dru` | byte-identical | byte-identical |
+| Printed statements vs netlist, 8 pages rendered | correct | correct except HW101-01 |
+| Old notes kept in `docs/Schematic-Notes.md` | yes | yes |
+| Verdict | schematic PASS, PCB PASS | schematic PASS, PCB PASS |
+
+Findings (0 blocker, 0 major):
+- HW100-01 / HW101-02 (minor / info): `Manufacturing/R03/*_SCH.pdf` still has the old long text; re-export after G1, new manifest and manufacturing review.
+- HW100-02 (minor): the USB-only continuous limit (~0.3 A, U5 thermal) is only in the notes file. Open, next text edit.
+- HW101-01 (minor): H1-H4 are on CHASSIS_GND but the sheets no longer say so next to "ground symbols without a name = GND". Open, next text edit.
+- Info: HW100-03 SuperMini USB warning does not mention J6; HW100-04 Project-README line 186 points to the old sheet notes; HW100-05 title block date 12-13 vs 12-14; HW100-06 REVISION-HISTORY line due with the new PDF; HW101-03..05 cosmetic.
+
+Not checked: old calculations not re-derived; generator scripts read, not run.
+
+## Stock check 2026-12-23 (Manager, LCSC and JLCPCB live data)
+
+All 36 fitted BOM lines are in stock at JLCPCB assembly; no part marked discontinued there. LCSC retail: 0 stock for C45783 (C3-C5), C13585 (C15/C16), C1525 (C27), C25077 (R19); C1002 (FB1) and C408409 (L1) not listed. In-stock LCSC replacements: C86816, C116702, C41851, C138066, C85833, C475518 (C86816 is new: Murata GRM21BR61E226ME44L, same 22 uF 25 V X5R 20 % 0805; the others are the BOM alternates). Released BOM not changed.
