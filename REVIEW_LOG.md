@@ -2108,3 +2108,16 @@ Not checked: old calculations not re-derived; generator scripts read, not run.
 ## Stock check 2026-12-23 (Manager, LCSC and JLCPCB live data)
 
 All 36 fitted BOM lines are in stock at JLCPCB assembly; no part marked discontinued there. LCSC retail: 0 stock for C45783 (C3-C5), C13585 (C15/C16), C1525 (C27), C25077 (R19); C1002 (FB1) and C408409 (L1) not listed. In-stock LCSC replacements: C86816, C116702, C41851, C138066, C85833, C475518 (C86816 is new: Murata GRM21BR61E226ME44L, same 22 uF 25 V X5R 20 % 0805; the others are the BOM alternates). Released BOM not changed.
+
+## HW-102 independent manufacturing delta review: R03 package vs ea270c1 (SCH PDF reissue)
+
+G1 renewed by the user 2026-12-24. SCH PDF exported from HEAD (design 158f140) and manifest rewritten by the Manager with the existing scripts; reviewed by hardware-reviewer (Opus).
+
+| Check | Result |
+| :--- | :--- |
+| Manifest | 16/16 OK; only `_SCH.pdf` and `MANIFEST.sha256` differ from ea270c1 |
+| Design sources c1650ed vs HEAD | PCB / project file identical; 97 components, 105 nets, default BOM identical, so the other outputs stay valid |
+| SCH PDF vs own export | 8 pages, text equal, pixel difference 0 |
+| check-bom / check-export | OK / EXPORT READY |
+
+Findings: 0 blocker / major / minor, 3 info (title block date 2026-12-13 unchanged on the reissue; UTC date in the state file; G1 renewal note, added to REVISION-HISTORY). Not checked: contents of the unchanged files (HW-097/098 stay valid). Verdict: manufacturing PASS.

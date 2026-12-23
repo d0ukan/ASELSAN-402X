@@ -16,6 +16,7 @@ At every revision change (REL-01/02), the Manager asks the user "what changed, a
 - USB-C shell moved to CHASSIS_GND, chassis ring continuous under the USB-C with open mask; R6 stays the only GND-chassis bond.
 - GPS antenna (Taoglas AA.162.301111) and pigtail (Taoglas CAB.011) added to the BOM as user-supplied lines.
 - PnP: through-hole connectors J1-J5 placed at the pad-pattern centre.
+- 2026-12-24: schematic PDF reissued with short notes only (HW-099, text only, G1 renewed 2026-12-24; circuit, PCB, Gerber, BOM and PnP unchanged). Long notes are in `docs/Schematic-Notes.md`.
 
 **Reason**
 - Fully assembled board as the default, smaller board, simpler resettable input protection; modules still usable.
