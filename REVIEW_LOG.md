@@ -2198,3 +2198,14 @@ Not recorded as PCB PASS yet: the minors are fixed first in HW-111, then a delta
 ## HW-111: minor findings of HW-109 / HW-110 fixed (Designer), for delta review HW-112 / HW-113
 
 All listed actions done. VBUS link now on B.Cu at x 176.6; C19 turned 180 deg (loop about 8.6 mm on F.Cu); U4 moved 0.15 mm left to make room; every pour piece has at least 2 vias or plated GND holes; labels D4-D6, D8, J6 moved; cover picture replaced. No net, BOM, outline or connector change. Manager check: DRC 0 except the known 8 exclusions and 4 parity items; GND cut test one piece.
+
+## HW-112 / HW-113: delta reviews of R04 at 53e50b1
+
+| Check | HW-112 (Opus) | HW-113 (Sonnet) |
+| :--- | :--- | :--- |
+| Schematic R04 | PASS (only cover picture data changed) | PASS |
+| PCB R04 | PASS, 0 major, 0 minor, 3 info | PASS, 0 major, 0 minor, 4 info |
+| HW-109 / HW-110 minors | closed by measurement | closed by measurement |
+
+Reviewed blobs: kicad_pcb d730be54, cover.kicad_sch f75a24da, power.kicad_sch 8e2fd4e0.
+Info items kept without a design change: U4 pin 1 mark touches a via (HW112-01), vias on silk lines (HW112-02), U4.1 same-net tented via 0.075 mm from the pad (HW113-01), C18.2 via under the part (HW113-03), D+ pad loop under the J6 shell on F.Cu, present since R03 (HW113-04). HW113-02 (stale README numbers) corrected by the Manager.
