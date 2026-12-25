@@ -2209,3 +2209,17 @@ All listed actions done. VBUS link now on B.Cu at x 176.6; C19 turned 180 deg (l
 
 Reviewed blobs: kicad_pcb d730be54, cover.kicad_sch f75a24da, power.kicad_sch 8e2fd4e0.
 Info items kept without a design change: U4 pin 1 mark touches a via (HW112-01), vias on silk lines (HW112-02), U4.1 same-net tented via 0.075 mm from the pad (HW113-01), C18.2 via under the part (HW113-03), D+ pad loop under the J6 shell on F.Cu, present since R03 (HW113-04). HW113-02 (stale README numbers) corrected by the Manager.
+
+## HW-114, HW-115 / HW-116: R04 manufacturing outputs (design commit 53e50b1)
+
+HW-114 (Designer): Manufacturing/R04, 16 files + manifest, same set as R03. BOM lines equal R03; PnP changed only for C13, C14, C19, C21, C22, J4, R25, U4.
+
+| Check | HW-115 (Opus) | HW-116 (Sonnet) |
+| :--- | :--- | :--- |
+| Gerber / drill vs own export of 53e50b1 | 0 differences | 0 differences |
+| Connectivity from the Gerbers | 105 nets, 0 opens, 0 shorts | not in scope |
+| BOM 36 lines / 80 parts = PnP = board | yes | yes |
+| FAB, ASSY, SCH, STEP | correct | correct |
+| Verdict | manufacturing PASS (4 info) | manufacturing PASS (4 info) |
+
+MANIFEST.sha256: a1b77f081a8cf99ece9ec7978a754072aa77a6060f83991b57383c6d4423d6e3. Info kept: FAB wording "continuous" ring (gaps at the U3 antenna and J7 by design), stock dates in the BOM older than the 2026-12-23 check, J5 MPN spelling, preview check of rotations at the assembler.

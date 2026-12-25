@@ -2,6 +2,27 @@
 
 At every revision change (REL-01/02), the Manager asks the user "what changed, and why?" and adds it here as bullet points. Write the new revision at the top. Variants are not revisions; they are kept in the "Variants" table of `Project-README.md`.
 
+## ASELGATE_4021-R04 — 2026-12-25 (released)
+
+**Approved by:** TA2DOU - Dogu (G1 2026-12-25)
+
+**Changes**
+- J4 (GY-NEO6MV2 socket) pin order corrected to VCC, RX, TX, GND.
+- GND of the ESP32 / USB area joined to the rest of the board by several links and more vias (one narrow strip in R03).
+- C19, C21, C22 placed near U3 and U5; C13, C14, R25, U4 moved to make room.
+- USB VBUS track no longer runs under the USB-C metal shell on the top layer.
+- D8 land pattern as the manufacturer recommends; thermal relief on J2.2 and J5.3; clearer part labels.
+- No change in circuit, BOM, board size, connector or mounting-hole positions.
+
+**Reason**
+- Three-agent layout check requested by the user before ordering (HW-103 to HW-105).
+
+**Affected boards / files**
+- Hardware/ (PCB, J4 and D8 footprints, title blocks, cover, tools), Manufacturing/R04, README, Project-README.
+
+**Known errors of the previous revision (errata)**
+- **Do not build R03:** J4 is mirrored, so a plugged GY-NEO6MV2 gets reversed supply. R03 was not ordered.
+
 ## ASELGATE_4021-R03 — 2026-12-14 (released)
 
 **Approved by:** TA2DOU - Dogu (G1 2026-12-14)

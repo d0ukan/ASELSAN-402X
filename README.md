@@ -2,7 +2,7 @@
 
 # GPS Modul · AselGate APRS iGate
 
-**Code:** `ASELGATE_4021` · **Revision:** R03 · **Designer:** TA2DOU - Dogu
+**Code:** `ASELGATE_4021` · **Revision:** R04 · **Designer:** TA2DOU - Dogu
 
 An add-on board for the **ASELSAN 4021** VHF mobile radio. It plugs into the radio's DB15 option port and does two jobs:
 
@@ -11,7 +11,7 @@ An add-on board for the **ASELSAN 4021** VHF mobile radio. It plugs into the rad
 
 A second RS232 port (J5: TX, RX, GND) on the ESP32 is free for other uses. (The R02 OLED was removed in R03.)
 
-> **Status: R03 released.** Schematic and PCB passed two independent reviews each, the manufacturing files passed two independent reviews, and the release is approved (G1). Manufacturing files for the Full-assembled variant are in [`Manufacturing/R03`](Manufacturing/R03). R01/R02 files remain in [`Manufacturing/R01`](Manufacturing/R01) and [`Manufacturing/R02`](Manufacturing/R02). The board has not been built and tested yet.
+> **Status: R04 released.** Schematic and PCB passed two independent reviews each, the manufacturing files passed two independent reviews, and the release is approved (G1). Manufacturing files for the Full-assembled variant are in [`Manufacturing/R04`](Manufacturing/R04). **Do not build R03:** its GY-NEO6MV2 socket (J4) has the pin order reversed. Older files (R01-R03) stay in `Manufacturing/` for the record. The board has not been built and tested yet.
 
 ## Block diagram
 
@@ -29,11 +29,11 @@ flowchart LR
 
 ## Variants
 
-One PCB, built in several ways (KiCad design variants). In R03 the default variant **Full-assembled** has everything fitted by JLCPCB: the ESP32-C3-MINI-1 and the ATGM336H GPS are assembled, and the plug-in module sockets (J2/J3 SuperMini, J4 GY-NEO6MV2) are fitted as well. To use a plug-in module instead, remove the 0 Ω / ferrite isolation parts of that block by hand ("REMOVE FOR MODULE" on the silkscreen) and plug the module in.
+One PCB, built in several ways (KiCad design variants). Since R03 the default variant **Full-assembled** has everything fitted by JLCPCB: the ESP32-C3-MINI-1 and the ATGM336H GPS are assembled, and the plug-in module sockets (J2/J3 SuperMini, J4 GY-NEO6MV2) are fitted as well. To use a plug-in module instead, remove the 0 Ω / ferrite isolation parts of that block by hand ("REMOVE FOR MODULE" on the silkscreen) and plug the module in.
 
 | Variant | ESP32 | GPS | Outputs |
 | :--- | :--- | :--- | :--- |
-| **Full-assembled** (release) | ESP32-C3-MINI-1 assembled + SuperMini sockets fitted | ATGM336H assembled (u.FL active antenna) + GY-NEO6MV2 socket fitted | `Manufacturing/R03` |
+| **Full-assembled** (release) | ESP32-C3-MINI-1 assembled + SuperMini sockets fitted | ATGM336H assembled (u.FL active antenna) + GY-NEO6MV2 socket fitted | `Manufacturing/R04` |
 | FULL_MOD / ESP_ASM / GPS_ASM / GPSONLY_* | Module or assembled options | Module or assembled options | On request |
 
 Module swap: remove R25–R31 for a SuperMini, or FB1, R32, R33 for a GY-NEO6MV2. Never plug a module while its block's isolation parts are fitted. Details are in [`Project-README.md`](Project-README.md) ("R03 PCBA variants"). The GPS antenna (Taoglas AA.162.301111) and its u.FL pigtail (Taoglas CAB.011) are user-supplied BOM lines.
@@ -65,7 +65,7 @@ All other pins are not connected.
 ## Build notes
 
 - Full-assembled: JLCPCB fits everything except the plug-in modules (SuperMini, GY-NEO6MV2), the GPS antenna and the pigtail; buy those separately. Check that your SuperMini has the same pin order as the board silkscreen.
-- JLC order: through-hole connectors J1–J5 are placed at the pad-pattern centre. Rotations are KiCad values: in the JLC preview check pin 1 / polarity of C1, D1/D2/D7, D4–D8, U1–U6, J6 and J7 against `ASELGATE_4021-R03_ASSY.pdf` before paying.
+- JLC order: through-hole connectors J1–J5 are placed at the pad-pattern centre. Rotations are KiCad values: in the JLC preview check pin 1 / polarity of C1, D1/D2/D7, D4–D8, U1–U6, J6 and J7 against `ASELGATE_4021-R04_ASSY.pdf` before paying.
 - The F1 PTC trips fast only on a real short; near 1 A it takes seconds to minutes. The radio's own 1 A limit protects its output.
 - GPS data now goes through the ESP32 (firmware forwards NMEA to the radio). Without an ESP32 fitted, no GPS data reaches the radio unless R20 is fitted.
 - **Do not plug in USB while the radio is powering the SuperMini** — the SuperMini would be fed from two sources. Program it with the radio off, or update over Wi-Fi. (The assembled ESP32 variants have a protected USB power path.)
@@ -80,7 +80,7 @@ All other pins are not connected.
 | `Hardware/` | KiCad 10 project (`ASELGATE_4021.kicad_pro`, revision-neutral since R02), schematic sheets, PCB, project footprints and 3D models |
 | `Hardware/tools/` | Python scripts that generate the schematic, footprints, PCB, BOM and exports |
 | `Hardware-Library/` | Logos, sheet template, DRC rules, part catalog |
-| `Manufacturing/` | Release outputs: `R01`, `R02`, `R03` (Gerber, BOM, PnP, FAB, ASSY, SCH, STEP, manifest) |
+| `Manufacturing/` | Release outputs: `R01`, `R02`, `R03`, `R04` (Gerber, BOM, PnP, FAB, ASSY, SCH, STEP, manifest) |
 | `Project-README.md` | Requirements, decisions, PCB notes and open items |
 | `REVIEW_LOG.md` | Independent schematic and PCB review records |
 

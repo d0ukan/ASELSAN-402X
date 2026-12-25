@@ -49,14 +49,14 @@
     },
     "manufacturing": {
       "status": "PASS",
-      "revision": "R03",
-      "evidence": "REVIEW_LOG HW-102: R03 package delta vs ea270c1 PASS (SCH PDF reissue only), 3 info",
-      "recorded_on": "2026-12-23",
-      "recorded_by": "hardware-reviewer (Opus) HW-102",
-      "commit": "d0b89bc518be770d233e49fe36ad2a9233107476",
-      "manifest_sha256": "3dc67cbfe7c26deadac11f2f708c886391de0cc8cafd5a3d1e9de7461fc7fab5",
-      "schematic_sha256": "9bdce0361963abfcedffe0abbf72a69e7a4ef5707d0090ddfca6b0ac04976c4c",
-      "design_sha256": "65b3cf358c773a3e4f473083361bc6fcd2a9fd597fc3855bc80f0e4aa99f2832"
+      "revision": "R04",
+      "evidence": "REVIEW_LOG.md HW-115 / HW-116",
+      "recorded_on": "2026-12-25",
+      "recorded_by": "Opus + Sonnet hardware-reviewers",
+      "commit": "3299b26b0a6fa9af98a8db9a8cec8163959ce5d4",
+      "manifest_sha256": "a1b77f081a8cf99ece9ec7978a754072aa77a6060f83991b57383c6d4423d6e3",
+      "schematic_sha256": "c7c6871de67ffe55a0a94da7267f054a9c4e70e89f4ff5f453d55b3bc3ba341e",
+      "design_sha256": "ab202051ac091d32ad71613feb686bebad309d3554d3cc5276ac050c9794f7dc"
     },
     "schematic_2": {
       "status": "PASS",
@@ -81,13 +81,13 @@
   },
   "export_approval": {
     "status": "APPROVED",
-    "revision": "R03",
-    "evidence": "User chat 2026-12-24: 'tamam kalsın böyle, G1 onay' after HW-100/101 PASS x2 at 158f140 (text-only declutter)",
-    "recorded_on": "2026-12-23",
-    "recorded_by": "DOU",
-    "commit": "d0b89bc518be770d233e49fe36ad2a9233107476",
-    "schematic_sha256": "9bdce0361963abfcedffe0abbf72a69e7a4ef5707d0090ddfca6b0ac04976c4c",
-    "design_sha256": "65b3cf358c773a3e4f473083361bc6fcd2a9fd597fc3855bc80f0e4aa99f2832"
+    "revision": "R04",
+    "evidence": "User chat 2026-12-25: 'G1 onay, oluştur' (R04, after HW-112/113 PASS x2)",
+    "recorded_on": "2026-12-25",
+    "recorded_by": null,
+    "commit": "3299b26b0a6fa9af98a8db9a8cec8163959ce5d4",
+    "schematic_sha256": "c7c6871de67ffe55a0a94da7267f054a9c4e70e89f4ff5f453d55b3bc3ba341e",
+    "design_sha256": "ab202051ac091d32ad71613feb686bebad309d3554d3cc5276ac050c9794f7dc"
   },
   "blocking_issues": [],
   "deliverables": [
