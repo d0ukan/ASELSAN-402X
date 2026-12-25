@@ -2170,3 +2170,31 @@ Manager decision: J4 holes 0.53 mm left, so the module outline stays where it wa
 All R04 actions of the HW-103/104/105 table done, except HW103-04 in part: C19 (100 nF) to U3.3 20.9 -> 4.7 mm, C18 (10 uF) stays at 17.6 mm (no nearer free spot). Moved parts: J4, C13, C14, C19, R25, C21, C22. D8 uses the new project footprint D_SOD-123F_MDD_SMF5.0A (one Footprint field in power.kicad_sch). Cover picture replaced.
 
 Manager check: DRC 0 except the 8 known J3-in-J2 exclusions and 4 BOM-only parity items; ERC 0; GND cut test one piece (83 pads; R03: 40 + 43); RF line, chassis ring tracks and outline equal to R03. Limit: `pcb_build.py` gives the R04 placement but not the routing; the board file is the source.
+
+## HW-109 / HW-110: independent reviews of R04 at 69ffccc (High depth)
+
+| Check | HW-109 (Opus) | HW-110 (Sonnet) |
+| :--- | :--- | :--- |
+| Schematic delta 22e25f1..69ffccc | PASS | PASS |
+| PCB R04 | PASS, 2 minor, 6 info | PASS, 3 minor, 5 info |
+| HW105-01, HW103-01 / HW104-01 (majors) | closed | closed |
+| GND link of U3+J6+U4+J2 to the rest | one piece with 1.2 mm necks | min-cut 0.8 -> 6.0 mm |
+
+Reviewed blobs: kicad_pcb a815a9ac, power.kicad_sch 8e2fd4e0, cover.kicad_sch 64fd4cf8.
+Correction to the HW-106 stage 2 entry: HW103-05 was not closed; the VBUS link between the J6 pads still runs under the shell (HW110-01, HW109-03).
+Not recorded as PCB PASS yet: the minors are fixed first in HW-111, then a delta review.
+
+| ID | Finding | HW-111 action |
+| :--- | :--- | :--- |
+| HW110-01 / HW109-03 | VBUS link under J6 shell | off F.Cu under the shell |
+| HW110-02 | VBUS via 0.03 mm from J6 A4/B9 | move |
+| HW109-01 | four GND scraps at J4.4 / J5.3 | no-fill areas |
+| HW109-02 | pour pieces with one via, C18.2 first | second via |
+| HW110-03 | C19.2 without adjacent GND via | via or rotate |
+| HW109-06 / 07, HW110-05 | stubs, D6 / D8 / J6 labels | clean up |
+| HW109-08, HW110-06 | Project-README statements | correct |
+| HW109-04 / 05, HW110-07 / 08 / 09 | info | accepted, no change |
+
+## HW-111: minor findings of HW-109 / HW-110 fixed (Designer), for delta review HW-112 / HW-113
+
+All listed actions done. VBUS link now on B.Cu at x 176.6; C19 turned 180 deg (loop about 8.6 mm on F.Cu); U4 moved 0.15 mm left to make room; every pour piece has at least 2 vias or plated GND holes; labels D4-D6, D8, J6 moved; cover picture replaced. No net, BOM, outline or connector change. Manager check: DRC 0 except the known 8 exclusions and 4 parity items; GND cut test one piece.

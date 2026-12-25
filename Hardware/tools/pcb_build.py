@@ -226,10 +226,11 @@ PLACE.update({
 })
 # R04 HW-106 (reviews HW-103/104/105): J4 order reversed under the same module outline (pin 1 VCC left), C14 / C13 at its
 # VCC pin; C19 at U3.3 and R25 in its old spot between the J2/J3 rows; C21 at U5.1, C22 at U5.5. The R04 GND links, vias
-# and reroutes are board-only: the .kicad_pcb is the source of truth for routing.
+# and reroutes are board-only: the .kicad_pcb is the source of truth for routing. HW-111: C19 turned (GND pad to U3.1/2),
+# U4 0.15 mm left for the VBUS link of the J6 A4/B9 pads on B.Cu.
 PLACE.update({
     "J4": (22.57, 5.55, 270), "C13": (15.85, 4.8, 90), "C14": (19.15, 4.975, 90),
-    "C19": (62.6, 6.0, 180), "R25": (53.9, 5.7, 180), "C21": (59.98, 42.0, 270), "C22": (67.0, 41.225, 270),
+    "C19": (62.6, 6.0, 0), "U4": (78.45, 19.7, 90), "R25": (53.9, 5.7, 180), "C21": (59.98, 42.0, 270), "C22": (67.0, 41.225, 270),
 })
 LOCKED = {"H1", "H2", "H3", "H4", "J1", "J2", "J3", "J4", "J5"}      # R03 HW-086: F1 is a 1206 SMD now
 FULL_CONNECT = set()          # R02: filled below with the assembled-option parts (fine-pitch GND pads, no starved spokes)
@@ -1398,6 +1399,11 @@ def add_no_b_areas(board):
         nb = poly_zone(board, [(rx0, ry0), (rx1, ry0), (rx1, ry1), (rx0, ry1)], [B], rule=True)
         nb.SetDoNotAllowTracks(True); nb.SetDoNotAllowVias(False); nb.SetDoNotAllowZoneFills(False)
         nb.SetZoneName("NO_B_SIGNAL_%d" % k)
+    # R04 HW-111 (HW109-01): no spoke-only GND scraps between the J4.4 / J5.3 thermal spokes and the header row
+    for name, l, x0, y0, x1, y1 in (("NOFILL_J4_F", F, 27.95, 5.75, 29.55, 6.95), ("NOFILL_J4_B1", B, 27.95, 4.2, 29.55, 5.45),
+                                    ("NOFILL_J4_B2", B, 27.95, 5.65, 29.55, 6.95), ("NOFILL_J5_B", B, 50.05, 53.75, 51.55, 54.85)):
+        nf = poly_zone(board, [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], [l], rule=True)
+        nf.SetDoNotAllowVias(False); nf.SetZoneName(name)
 
 
 def enforce_no_b(board, fps, net, rt, todo1, budget):
@@ -1645,11 +1651,12 @@ REF_FORCE = {# PCB2-02 / P1-07: LED refs above the LED, resistor refs above the 
 REF_FORCE.update({
     "R32": (63.1, 29.4, "left (R04)"), "R33": (63.1, 31.5, "left (R04)"), "R22": (63.1, 33.6, "left (R04)"),
     "FB1": (63.1, 35.7, "left (R04)"), "C26": (81.005, 38.6, "below (R04)"), "C16": (33.75, 13.75, "above (R04)"),
-    "C15": (36.9, 13.75, "above (R04)"), "D5": (23.0, 51.6, "right (R04)"), "D6": (31.5, 51.6, "right (R04)"),
-    "D4": (38.8, 51.6, "right (R04)"), "J4": (32.95, 5.0, "right (R04)"), "C13": (15.85, 7.2, "below (R04)"),
+    "C15": (36.9, 13.75, "above (R04)"), "D5": (22.78, 51.57, "right (R04)"), "D6": (31.28, 51.57, "right (R04)"),
+    "D4": (38.58, 51.57, "right (R04)"), "J4": (32.95, 5.0, "right (R04)"), "C13": (15.85, 7.2, "below (R04)"),
     "C14": (19.15, 7.2, "below (R04)"), "C19": (62.6, 4.75, "above (R04)"), "R25": (53.9, 4.3, "above (R04)"),
     "C21": (59.98, 44.33, "below (R04)"), "C22": (67.0, 39.1, "above (R04)"),
     "C24": (70.4, 38.4762, "above (R04)"),
+    "D8": (87.05, 28.25, "below, right (R04 HW-111)"), "J6": (85.35, 24.2, "below (R04 HW-111)"),
 })
 # J4 pin legends (R04): horizontal, above the socket body, module naming VCC RX TX GND from pin 1
 J4_LEGEND = {n: (PLACE["J4"][0] + 2.54 * i, PLACE["J4"][1] - 2.45) for i, n in enumerate(("VCC", "RX", "TX", "GND"))}
