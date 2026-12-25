@@ -1,4 +1,4 @@
-# Schematic notes - ASELGATE_4021 R03
+# Schematic notes - ASELGATE_4021 R04
 
 Full technical notes of the schematic, by sheet. The sheets carry only short notes; the calculations, datasheet references, design reasons and requirement / task IDs are here. Note numbers are the ones used in the project records (for example "Power note 12"). Requirements and decisions: `Project-README.md`; revision summary: `REVISION-HISTORY.md`.
 
@@ -50,7 +50,7 @@ PCB 3D render, angled view (R03 layout, Full-assembled variant, perspective) sou
 
 ### Board
 
-ASELGATE_4021-R03 GPS Modul - AselGate APRS iGate carrier for the ASELSAN 4021 radio (DB15 option port). REQ-16: GPS NMEA -> ESP32-C3 GPIO4; ESP32 GPIO3 -> radio RS232 RX; radio RS232 TX -> ESP32 GPIO5 (APRS iGate); ESP32 GPIO10 -> GPS RX; RS232 port 2 on J5. R03 default: ESP32-C3-MINI-1 U3 + USB-C (p.7) and ATGM336H-5N U6 + u.FL (p.8) assembled; SuperMini (J2/J3) / GY-NEO6MV2 (J4) sockets fitted too (REQ-20). Without ESP32: R20 bypass.
+ASELGATE_4021-R04 GPS Modul - AselGate APRS iGate carrier for the ASELSAN 4021 radio (DB15 option port). REQ-16: GPS NMEA -> ESP32-C3 GPIO4; ESP32 GPIO3 -> radio RS232 RX; radio RS232 TX -> ESP32 GPIO5 (APRS iGate); ESP32 GPIO10 -> GPS RX; RS232 port 2 on J5. R03 default: ESP32-C3-MINI-1 U3 + USB-C (p.7) and ATGM336H-5N U6 + u.FL (p.8) assembled; SuperMini (J2/J3) / GY-NEO6MV2 (J4) sockets fitted too (REQ-20). Without ESP32: R20 bypass.
 
 ### General notes
 

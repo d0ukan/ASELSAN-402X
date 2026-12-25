@@ -2121,3 +2121,46 @@ G1 renewed by the user 2026-12-24. SCH PDF exported from HEAD (design 158f140) a
 | check-bom / check-export | OK / EXPORT READY |
 
 Findings: 0 blocker / major / minor, 3 info (title block date 2026-12-13 unchanged on the reissue; UTC date in the state file; G1 renewal note, added to REVISION-HISTORY). Not checked: contents of the unchanged files (HW-097/098 stay valid). Verdict: manufacturing PASS.
+
+## HW-103 / HW-104 / HW-105 independent layout reviews: R03 f04518b (requested by the user, 2026-12-25)
+
+Three hardware-reviewer agents, separate scopes. The two major findings were repeated by the Manager on the PCB file (GND connectivity cut test; J4 pad positions vs module photos).
+
+| Task | Scope | Verdict |
+| :--- | :--- | :--- |
+| HW-103 | power, ground, protection, thermal | FAIL (HW103-01) |
+| HW-104 | RF, signal routing, ESD, EMC | PASS on function, 1 major (HW104-01, same as HW103-01) |
+| HW-105 | footprints, placement, DFM/DFA, Gerber | FAIL (HW105-01) |
+
+| ID | Severity | Finding | R04 action |
+| :--- | :--- | :--- | :--- |
+| HW105-01 | MAJOR | J4 order mirrored for GY-NEO6MV2 over its drawn outline: board GND-TX-RX-VCC, module VCC-RX-TX-GND (Robotistan 12028 and other photos). Reverse supply if plugged | reverse J4 |
+| HW103-01 / HW104-01 | MAJOR | GND of U3, J6, U4, J2 joins the rest of the board only through one B.Cu strip at x 180-182.4, 0.7-0.8 mm at its necks | add wide links on the west side, remove the bottleneck |
+| HW104-02 | minor | one GND via (153.9,102.8) for C11/C12/C18/C19/J2.2 | add 2-4 vias |
+| HW104-03 | minor | one GND via for U4.2 | add 1-2 vias |
+| HW104-04 / HW103-06 | minor | few GND vias near the U3 antenna-side pads and in the EPAD | add vias |
+| HW103-02 / 03 | minor | U5: C22 23.5 mm from pin 5; C21 8 mm from pin 1, no near via | place caps at their pins |
+| HW103-04 | minor | C18/C19 are 17.5 / 20.8 mm from U3.3 (record said 11 mm) | improve if possible, correct the record |
+| HW103-05 | minor | VBUS track under the J6 metal shell, mask only | reroute |
+| HW105-02 | minor | R22/R33/FB1 (and C26, C15, D4-D6) labels closer to the wrong part | move labels |
+| HW105-03 | minor | J2.2, J5.3 GND holes solid on both layers | thermal relief |
+| HW105-04 | minor | D8 pads smaller than the MDD SMF5.0A land | use the maker's land |
+| HW104-08 | info | two long GND fingers without a via | add vias |
+| HW105-10 | info | J4 footprint name says UNVERIFIED | rename |
+
+Closed by HW-105: U5 and J6 pin order match the manufacturer drawings; J1 pin 1 side matches the male face view. Other info items stay as accepted. User decision 2026-12-25: fix everything as R04. R03 was not ordered.
+
+## HW-106 stage 1, HW-107 / HW-108: R04 schematic delta vs f04518b
+
+HW-106 (Designer): J4 footprint corrected (pin 1 VCC left, body below), J4 Notes field, R04 title blocks and cover row, tools and module model. No net, part, value or variant change. PCB file still R03 (0fd51f19); layout starts after check-layout passes.
+
+| Check | HW-107 (Opus) | HW-108 (Sonnet) |
+| :--- | :--- | :--- |
+| ERC all severities | 0 | 0 |
+| Netlists, default + 5 variants | only J4 footprint / Notes and revision differ | same |
+| J4 order at 270 deg (x 117.32 to 124.94) | VCC-RX-TX-GND, body toward +y, matches photos | same |
+| Verdict | schematic PASS (3 info) | schematic PASS (1 minor, 3 info) |
+
+Reviewed blobs: interface.kicad_sch 1822c4fa, cover.kicad_sch 647ea306, J4 footprint 43391425 (full list in the task reports).
+Open for the PCB stage: HW107-01 / HW108-01 cover row also names ground and label fixes, confirm after layout; HW107-02 / HW108-02 cover picture still shows R03; HW107-03 / HW108-04 module size from SnapEDA, confirm on the part.
+Manager decision: J4 holes 0.53 mm left, so the module outline stays where it was and no courtyard exception is needed.

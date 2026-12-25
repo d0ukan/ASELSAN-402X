@@ -6,8 +6,8 @@
 	(paper "A4")
 	(title_block
 		(title "GPS Modul - AselGate APRS iGate")
-		(date "2026-12-13")
-		(rev "R03")
+		(date "2026-12-25")
+		(rev "R04")
 		(company "yATÖLYE")
 		(comment 1 "ASELGATE_4021")
 		(comment 2 "Full-assembled (+5 PCBA variants)")
@@ -33,7 +33,7 @@
 		)
 		(uuid "fde28286-78d9-407d-8a8b-f3dbe590b087")
 	)
-	(text "ASELGATE_4021   Rev R03   Variant Full-assembled (+ 5 PCBA variants, p.2)"
+	(text "ASELGATE_4021   Rev R04   Variant Full-assembled (+ 5 PCBA variants, p.2)"
 		(exclude_from_sim no)
 		(at 148.5 67 0)
 		(effects
@@ -43,7 +43,7 @@
 		)
 		(uuid "43aff083-ca0e-4386-b8ff-7ebc167612dd")
 	)
-	(text "TA2DOU - Dogu   |   yATÖLYE   |   2026-12-13"
+	(text "TA2DOU - Dogu   |   yATÖLYE   |   2026-12-25"
 		(exclude_from_sim no)
 		(at 148.5 75 0)
 		(effects
@@ -62,8 +62,8 @@
 	)
 	(polyline
 		(pts
-			(xy 15 197)
-			(xy 174 197)
+			(xy 15 191.5)
+			(xy 174 191.5)
 		)
 		(stroke
 			(width 0)
@@ -85,6 +85,17 @@
 	)
 	(polyline
 		(pts
+			(xy 15 169.5)
+			(xy 174 169.5)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "1abee3bf-6686-4e69-bb76-037b2949f06b")
+	)
+	(polyline
+		(pts
 			(xy 15 175)
 			(xy 174 175)
 		)
@@ -92,7 +103,7 @@
 			(width 0)
 			(type solid)
 		)
-		(uuid "1abee3bf-6686-4e69-bb76-037b2949f06b")
+		(uuid "427572f3-baf7-4c53-b08c-f8395dafb11d")
 	)
 	(polyline
 		(pts
@@ -103,7 +114,7 @@
 			(width 0)
 			(type solid)
 		)
-		(uuid "427572f3-baf7-4c53-b08c-f8395dafb11d")
+		(uuid "78d7e822-f325-4b4a-b592-a68f23c48b34")
 	)
 	(polyline
 		(pts
@@ -114,22 +125,11 @@
 			(width 0)
 			(type solid)
 		)
-		(uuid "78d7e822-f325-4b4a-b592-a68f23c48b34")
-	)
-	(polyline
-		(pts
-			(xy 15 191.5)
-			(xy 174 191.5)
-		)
-		(stroke
-			(width 0)
-			(type solid)
-		)
 		(uuid "fa6f12b3-9cde-4629-a596-f1d43cbbfe9d")
 	)
 	(polyline
 		(pts
-			(xy 15 175)
+			(xy 15 169.5)
 			(xy 15 197)
 		)
 		(stroke
@@ -140,7 +140,7 @@
 	)
 	(polyline
 		(pts
-			(xy 27 175)
+			(xy 27 169.5)
 			(xy 27 197)
 		)
 		(stroke
@@ -151,7 +151,7 @@
 	)
 	(polyline
 		(pts
-			(xy 50 175)
+			(xy 50 169.5)
 			(xy 50 197)
 		)
 		(stroke
@@ -162,7 +162,7 @@
 	)
 	(polyline
 		(pts
-			(xy 174 175)
+			(xy 174 169.5)
 			(xy 174 197)
 		)
 		(stroke
@@ -173,7 +173,7 @@
 	)
 	(text "Rev"
 		(exclude_from_sim no)
-		(at 16.5 177.75 0)
+		(at 16.5 172.25 0)
 		(effects
 			(font
 				(size 1.7 1.7)
@@ -185,7 +185,7 @@
 	)
 	(text "Date"
 		(exclude_from_sim no)
-		(at 28.5 177.75 0)
+		(at 28.5 172.25 0)
 		(effects
 			(font
 				(size 1.7 1.7)
@@ -197,7 +197,7 @@
 	)
 	(text "Change"
 		(exclude_from_sim no)
-		(at 51.5 177.75 0)
+		(at 51.5 172.25 0)
 		(effects
 			(font
 				(size 1.7 1.7)
@@ -209,7 +209,7 @@
 	)
 	(text "R01"
 		(exclude_from_sim no)
-		(at 16.5 183.25 0)
+		(at 16.5 177.75 0)
 		(effects
 			(font
 				(size 1.7 1.7)
@@ -220,7 +220,7 @@
 	)
 	(text "2026-11-30"
 		(exclude_from_sim no)
-		(at 28.5 183.25 0)
+		(at 28.5 177.75 0)
 		(effects
 			(font
 				(size 1.7 1.7)
@@ -231,7 +231,7 @@
 	)
 	(text "First design: plug-in modules, RS232 port 2, 3V3 buck supply"
 		(exclude_from_sim no)
-		(at 51.5 183.25 0)
+		(at 51.5 177.75 0)
 		(effects
 			(font
 				(size 1.7 1.7)
@@ -242,7 +242,7 @@
 	)
 	(text "R02"
 		(exclude_from_sim no)
-		(at 16.5 188.75 0)
+		(at 16.5 183.25 0)
 		(effects
 			(font
 				(size 1.7 1.7)
@@ -253,7 +253,7 @@
 	)
 	(text "2026-12-09"
 		(exclude_from_sim no)
-		(at 28.5 188.75 0)
+		(at 28.5 183.25 0)
 		(effects
 			(font
 				(size 1.7 1.7)
@@ -264,7 +264,7 @@
 	)
 	(text "On-board ESP32-C3 + USB-C and GPS as assembly options, GPS through the ESP32"
 		(exclude_from_sim no)
-		(at 51.5 188.75 0)
+		(at 51.5 183.25 0)
 		(effects
 			(font
 				(size 1.7 1.7)
@@ -275,7 +275,7 @@
 	)
 	(text "R03"
 		(exclude_from_sim no)
-		(at 16.5 194.25 0)
+		(at 16.5 188.75 0)
 		(effects
 			(font
 				(size 1.7 1.7)
@@ -286,7 +286,7 @@
 	)
 	(text "2026-12-14"
 		(exclude_from_sim no)
-		(at 28.5 194.25 0)
+		(at 28.5 188.75 0)
 		(effects
 			(font
 				(size 1.7 1.7)
@@ -297,7 +297,7 @@
 	)
 	(text "On-board ESP32-C3 and GPS as default, no OLED, PTC fuse, smaller board"
 		(exclude_from_sim no)
-		(at 51.5 194.25 0)
+		(at 51.5 188.75 0)
 		(effects
 			(font
 				(size 1.7 1.7)
@@ -305,6 +305,50 @@
 			(justify left)
 		)
 		(uuid "e4697d60-d9e2-4426-be05-bcc9a50bd468")
+	)
+	(polyline
+		(pts
+			(xy 15 197)
+			(xy 174 197)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "f963c356-872a-5338-9363-6e96879e8880")
+	)
+	(text "R04"
+		(exclude_from_sim no)
+		(at 16.5 194.25 0)
+		(effects
+			(font
+				(size 1.7 1.7)
+			)
+			(justify left)
+		)
+		(uuid "2498009b-35ed-5284-9477-44ed9e51f4a0")
+	)
+	(text "2026-12-25"
+		(exclude_from_sim no)
+		(at 28.5 194.25 0)
+		(effects
+			(font
+				(size 1.7 1.7)
+			)
+			(justify left)
+		)
+		(uuid "28f958e5-84ec-5795-a1ee-94d8e60be167")
+	)
+	(text "GPS socket pin order corrected, stronger ground, clearer labels"
+		(exclude_from_sim no)
+		(at 51.5 194.25 0)
+		(effects
+			(font
+				(size 1.7 1.7)
+			)
+			(justify left)
+		)
+		(uuid "6fd23ea6-0e70-51a2-94ed-7a4b20dc9d9c")
 	)
 	(embedded_fonts no)
 )

@@ -15,6 +15,7 @@ REV_HISTORY = [  # (rev, date, change) - newest last
     ("R01", "2026-11-30", "First design: plug-in modules, RS232 port 2, 3V3 buck supply"),
     ("R02", "2026-12-09", "On-board ESP32-C3 + USB-C and GPS as assembly options, GPS through the ESP32"),
     ("R03", "2026-12-14", "On-board ESP32-C3 and GPS as default, no OLED, PTC fuse, smaller board"),
+    ("R04", "2026-12-25", "GPS socket pin order corrected, stronger ground, clearer labels"),
 ]
 
 CONTENTS = [  # (page, sheet name, content)

@@ -5,7 +5,7 @@
   "review_depth": "High",
   "requirements_revision": "REQ-8",
   "pcb_requirements_revision": "PCB-6",
-  "design_revision": "R03",
+  "design_revision": "R04",
   "input_approval": {
     "status": "APPROVED",
     "revision": "REQ-8",

@@ -91,7 +91,7 @@ FB600 = dict(
       "Ferrite bead 600 ohm @ 100 MHz, 200 mA, DCR 0.45 ohm, 0603",
       ds="https://datasheet.lcsc.com/lcsc/2310301640_Sunlord-GZ1608D601TF_C1002.pdf",
       dropin="drop-in (BLM18KG601SN1D: 0603, 600 ohm @ 100 MHz, higher current / lower DCR)"), Checked="2026-12-13")
-TB = dict(title="GPS Modul - AselGate APRS iGate", date="2026-12-13", rev="R03", company="yATÖLYE",
+TB = dict(title="GPS Modul - AselGate APRS iGate", date="2026-12-25", rev="R04", company="yATÖLYE",
           comments=["ASELGATE_4021", "Full-assembled (+5 PCBA variants)", "TA2DOU - Dogu",
                     "TA2DOU - Dogu"])
 
@@ -338,10 +338,10 @@ s.label("ESP_RX2", 86, 74)
 # GPS socket
 J4 = s.add(PROJECT + ":GY-NEO6MV2_Socket", "J4", "GY-NEO6MV2 socket", 24, 58, ref_at=(18, 54.5, "left"), **V_GPS_SOCK,
            val_at=(18, 70, "left"),
-           fields=P(PROJECT + ":GY-NEO6MV2_Socket_1x04_Outline_UNVERIFIED", "2.54-1*4PFemale", "BOOMELE",
+           fields=P(PROJECT + ":GY-NEO6MV2_Socket_1x04_Outline", "2.54-1*4PFemale", "BOOMELE",
                     "C2718488", "Extended", "PM2.54-1x4PZZ-H8.5 (SHOU HAN)", "C54876726", "JLC 142840",
                     "Female header 1x4 2.54mm THT for GY-NEO6MV2 (VCC RX TX GND)",
-                    notes="Robotistan 12028 GY-NEO6MV2, VCC-RX-TX-GND; module outline 25x35 placeholder UNVERIFIED; "
+                    notes="Robotistan 12028 GY-NEO6MV2, VCC-RX-TX-GND (order per product photos); outline 26.1x35.6 mm per SnapEDA, confirm size on the part; "
                           "25x25 patch antenna off-board on its cable",
                     dropin="drop-in (1x4 2.54 mm socket)"))
 assert J4.pin(3) == (28, 62), J4.pin(3)

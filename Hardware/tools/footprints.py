@@ -198,43 +198,49 @@ def supermini():
 # ------------------------------------------------------------------ GY-NEO6MV2 socket + module outline
 # HW-033 / OPEN-02: SnapEDA ZC323200 (mil, Y up): board x -517.323..509.449, y +-700.787 (26.08 x 35.60); header VCC, RX,
 # TX, GND (pin 1 VCC) at x -164.335 + n*100, y -635.433 (1.66 mm from the short edge); 4x 3.2 holes (module's own) at
-# x 384.280 / -416.508, y -602.362 / 598.425. Footprint frame: pins along +y (pin 1 at 0), module body in +x.
+# x 384.280 / -416.508, y -602.362 / 598.425. HW-106 (HW105-01): that model is mirrored against the real module - the
+# Robotistan 12028 photos show, components up and header at the top, VCC RX TX GND from left to right with the body below.
+# Footprint frame: pin 1 (VCC) at 0, pins along -y, module body in +x (placed at 270 deg: VCC left, GND right, body down).
 GPS_MIL = dict(bx0=-517.323, bx1=509.449, by=700.787, px1=-164.335, py=-635.433,
                holes=[(384.280, -602.362), (-416.508, -602.362), (-416.508, 598.425), (384.280, 598.425)])
 GPS_H = 12.3                                     # max module height (SnapEDA, seating plane = socket top)
 
 
 def gps_xy(xm, ym):
-    """SnapEDA ZC323200 point (mil, top view, Y up) -> footprint mm (pin 1 at origin, pins along +y, body along +x)"""
+    """SnapEDA ZC323200 point (mil, top view, Y up) -> footprint mm (pin 1 at origin, pins along -y, body along +x)"""
     m = 0.0254
-    return (ym - GPS_MIL["py"]) * m, (xm - GPS_MIL["px1"]) * m
+    return (ym - GPS_MIL["py"]) * m, -(xm - GPS_MIL["px1"]) * m
 
 
 def neo6m():
-    name = "GY-NEO6MV2_Socket_1x04_Outline_UNVERIFIED"   # name kept (schematic footprint field / netlist unchanged)
+    name = "GY-NEO6MV2_Socket_1x04_Outline"
     (x0, y0), (x1, y1) = gps_xy(GPS_MIL["bx0"], -GPS_MIL["by"]), gps_xy(GPS_MIL["bx1"], GPS_MIL["by"])
-    xa, xb, ya, yb = min(x0, x1), max(x0, x1), min(y0, y1), max(y0, y1)      # -1.66..33.94, -8.97..17.11
+    xa, xb, ya, yb = min(x0, x1), max(x0, x1), min(y0, y1), max(y0, y1)      # -1.66..33.94, -17.11..8.97
     cx, cy = (xa + xb) / 2, (ya + yb) / 2
-    s = header(name, "GY-NEO6MV2 (Robotistan 12028) on 1x4 2.54 mm female header VCC/RX/TX/GND; module 26.08x35.60 mm, "
+    s = header(name, "GY-NEO6MV2 (Robotistan 12028) on 1x4 2.54 mm female header; components up, header at the top: "
+               "VCC RX TX GND left to right, body below (pin order per Robotistan 12028 photos); module 26.08x35.60 mm, "
                "max height 12.3 mm, header row 1.66 mm from the short edge, 4x 3.2 mm module holes (no board holes), "
-               "per SnapEDA ZC323200, confirm on part; 25x25 patch antenna off-board on its cable",
+               "size per SnapEDA ZC323200, confirm on part; 25x25 patch antenna off-board on its cable",
                "GPS NEO-6M socket", (3, ya - 1.5), (3, yb + 1.5))
     for i in range(4):
-        s += pad(str(i + 1), 0, i * 2.54, 1.7, 1.0, "rect" if i == 0 else "circle")
+        s += pad(str(i + 1), 0, -i * 2.54, 1.7, 1.0, "rect" if i == 0 else "circle")
     s += rect(xa, ya, xb, yb, "F.Fab")
     for hx, hy in GPS_MIL["holes"]:
         s += circle(*gps_xy(hx, hy), 1.6, "F.Fab")
     s += text("GY-NEO6MV2 26.08x35.6 per SnapEDA ZC323200, confirm on part", cx, cy, "F.Fab", 0.8, 0.12)
     s += text("${REFERENCE}", cx, cy + 2.0, "F.Fab")
     for i, n in enumerate(("VCC", "RX", "TX", "GND")):
-        s += text(n, -3.2, i * 2.54, "F.SilkS", 1.0, 0.15)
+        s += text(n, -3.2, -i * 2.54, "F.SilkS", 1.0, 0.15)
     # header outline open on the module side (HW-033: pin legends are placed there on the board, under the module)
-    s += line(-1.4, -1.4, 1.4, -1.4, "F.SilkS")
-    s += line(-1.4, -1.4, -1.4, 9.0, "F.SilkS")
-    s += line(-1.4, 9.0, 1.4, 9.0, "F.SilkS")
+    s += line(-1.4, 1.4, 1.4, 1.4, "F.SilkS")
+    s += line(-1.4, 1.4, -1.4, -9.0, "F.SilkS")
+    s += line(-1.4, -9.0, 1.4, -9.0, "F.SilkS")
+    for a, b in (((0, 1.75), (-0.45, 2.55)), ((-0.45, 2.55), (0.45, 2.55)), ((0.45, 2.55), (0, 1.75))):
+        s += line(*a, *b, "F.SilkS", 0.15)       # pin 1 mark, outside the socket body
     s += rect(xa - 0.25, ya - 0.25, xb + 0.25, yb + 0.25, "F.CrtYd", 0.05)
     s += text("Patch antenna: off-board via cable, keep in enclosure top", cx, yb + 1.5, "Dwgs.User", 0.7, 0.1)
     return name, s + end("${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x04_P2.54mm_Vertical.step",
+                         (0, 7.62, 0),            # stock model pins run along +y
                          extra=[PRJ3D + "GY-NEO6MV2_Module.wrl"])  # socket + module envelope
 
 

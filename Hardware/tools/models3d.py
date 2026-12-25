@@ -9,7 +9,7 @@ own frame (mm, Y down as in KiCad, Z up from the board top); KiCad VRML unit = 0
   protruding 1.30 beyond the USB end (3.2 high), ESP32-C3 and chip-antenna blocks. Origin = J2 pin 1 (5V).
 - GY-NEO6MV2_Module.wrl (HW-033, SnapEDA ZC323200): 2.5 mm male-header body on the socket (z 8.5..11.0), PCB
   26.08 x 35.60 x 1.2 (header 1.66 mm from the short edge), NEO-6M block and a wire-frame max-height envelope to
-  8.5 + 12.3 = 20.8 mm above the board (SnapEDA max height 12.3 from the seating plane). Origin = J4 pin 1 (VCC).
+  8.5 + 12.3 = 20.8 mm above the board (SnapEDA max height 12.3 from the seating plane). Origin = J4 pin 1 (VCC), pins along -y (HW-106).
 Module values per SnapEDA (OPEN-02): confirm on the received parts.
 Usage: python models3d.py <3dshapes dir>
 """
@@ -76,15 +76,15 @@ def supermini():
 
 
 def neo6m():
-    xa, xb, ya, yb = -1.66, 33.94, -8.966, 17.114      # footprint GY-NEO6MV2 module outline (SnapEDA ZC323200)
+    xa, xb, ya, yb = -1.66, 33.94, -17.114, 8.966      # footprint GY-NEO6MV2 module outline (SnapEDA ZC323200)
     cx, cy = (xa + xb) / 2, (ya + yb) / 2
     z = SEAT + HDR
-    s = box(-1.27, -1.27, SEAT, 1.27, 3 * 2.54 + 1.27, z, BLACK)                 # male-header body
+    s = box(-1.27, -3 * 2.54 - 1.27, SEAT, 1.27, 1.27, z, BLACK)                 # male-header body
     s += box(xa, ya, z, xb, yb, z + 1.2, BLUE)                                    # 26.08 x 35.60 PCB
     s += box(cx - 6.1, cy - 8.0, z + 1.2, cx + 6.1, cy + 8.0, z + 3.6, METAL)      # NEO-6M module
     s += frame(xa, ya, z + 1.2, xb, yb, SEAT + GPS_H)                              # max-height envelope (wire frame)
     for i in range(4):
-        s += box(-0.32, i * 2.54 - 0.32, SEAT - 2.0, 0.32, i * 2.54 + 0.32, z + 1.5, GOLD)
+        s += box(-0.32, -i * 2.54 - 0.32, SEAT - 2.0, 0.32, -i * 2.54 + 0.32, z + 1.5, GOLD)
     return s
 
 

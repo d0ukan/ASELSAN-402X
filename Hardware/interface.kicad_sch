@@ -6,8 +6,8 @@
 	(paper "A4")
 	(title_block
 		(title "GPS Modul - AselGate APRS iGate")
-		(date "2026-12-13")
-		(rev "R03")
+		(date "2026-12-25")
+		(rev "R04")
 		(company "yATÖLYE")
 		(comment 1 "ASELGATE_4021")
 		(comment 2 "Full-assembled (+5 PCBA variants)")
@@ -1217,7 +1217,7 @@
 					(justify left top)
 				)
 			)
-			(property "Footprint" "ASELGATE_4021:GY-NEO6MV2_Socket_1x04_Outline_UNVERIFIED"
+			(property "Footprint" "ASELGATE_4021:GY-NEO6MV2_Socket_1x04_Outline"
 				(at 0 0 0)
 				(effects
 					(font
@@ -4797,7 +4797,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "ASELGATE_4021:GY-NEO6MV2_Socket_1x04_Outline_UNVERIFIED"
+		(property "Footprint" "ASELGATE_4021:GY-NEO6MV2_Socket_1x04_Outline"
 			(at 30.48 73.66 0)
 			(effects
 				(font
@@ -4914,7 +4914,7 @@
 				(hide yes)
 			)
 		)
-		(property "Notes" "Robotistan 12028 GY-NEO6MV2, VCC-RX-TX-GND; module outline 25x35 placeholder UNVERIFIED; 25x25 patch antenna off-board on its cable"
+		(property "Notes" "Robotistan 12028 GY-NEO6MV2, VCC-RX-TX-GND (order per product photos); outline 26.1x35.6 mm per SnapEDA, confirm size on the part; 25x25 patch antenna off-board on its cable"
 			(at 30.48 73.66 0)
 			(effects
 				(font

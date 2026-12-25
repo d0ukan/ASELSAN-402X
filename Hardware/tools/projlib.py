@@ -163,7 +163,7 @@ def build():
                                           PROJECT + ":ESP32-C3_SuperMini_Socket_IO-Row"),
         "GY-NEO6MV2_Socket": header_sym("GY-NEO6MV2_Socket", NEO,
                                         "GY-NEO6MV2 GPS module socket 1x4 2.54 mm (VCC RX TX GND)",
-                                        PROJECT + ":GY-NEO6MV2_Socket_1x04_Outline_UNVERIFIED"),
+                                        PROJECT + ":GY-NEO6MV2_Socket_1x04_Outline"),
         "Module_UserSupplied": module_sym(),
         "VIN": vin_sym(),
         # R03 (HW-073, REQ-21): local supply rails behind the removable isolation parts (R25 / FB1)

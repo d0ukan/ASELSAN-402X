@@ -453,7 +453,7 @@
 				(justify left top)
 			)
 		)
-		(property "Footprint" "ASELGATE_4021:GY-NEO6MV2_Socket_1x04_Outline_UNVERIFIED"
+		(property "Footprint" "ASELGATE_4021:GY-NEO6MV2_Socket_1x04_Outline"
 			(at 0 0 0)
 			(effects
 				(font
