@@ -115,5 +115,5 @@
 
 (rule "Low parts under J2 module outline"
   (severity ignore)
-  (condition "A.Reference == 'J2' && (B.Reference == 'C11' || B.Reference == 'C12' || B.Reference == 'R20' || B.Reference == 'R2' || B.Reference == 'C18' || B.Reference == 'C19' || B.Reference == 'R10' || B.Reference == 'R9' || B.Reference == 'C20')")
+  (condition "A.Reference == 'J2' && (B.Reference == 'C11' || B.Reference == 'C12' || B.Reference == 'R20' || B.Reference == 'R2' || B.Reference == 'C18' || B.Reference == 'R25' || B.Reference == 'R10' || B.Reference == 'R9' || B.Reference == 'C20')")
   (constraint courtyard_clearance (min 0mm)))

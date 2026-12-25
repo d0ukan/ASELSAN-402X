@@ -64,7 +64,7 @@ def cover(cv, tb, repo, here):
     # 3D render, centred between the project lines and the revision table
     bx1, by1, bx2, by2 = CX - 65, Y0 + 73, CX + 65, Y0 + 157
     g.append(mrect(bx1, by1, bx2, by2))
-    render = os.path.join(repo, "Review", "R03", "ASELGATE_4021-R03_PCB-3D-cover.png")       # HW-079
+    render = os.path.join(repo, "Review", "R04", "ASELGATE_4021-R04_PCB-3D-cover.png")       # HW-106
     img, (iw, ih) = mimage(render, CX, (by1 + by2) / 2, 126, by2 - by1 - 4)
     g.append(img)
     # revision history, bottom left; right edge x 174 = 13 mm left of the title block (HW-068)

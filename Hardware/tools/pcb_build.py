@@ -45,7 +45,7 @@ DY = ESPY - 3.2                     # -0.45: J2/J3 pin rows moved up
 XL = 5.25
 OX, OY = 100.0 - XL, 100.0          # board top-left corner stays at sheet (100, 100)
 J1Y = 19.255                        # J1 pin-1 Y (J1 on the LEFT edge, rot 270: flange line = x 0 = XL - overhang)
-DATE = "2026-12-14"
+DATE = "2026-12-25"
 ROUTE = "--noroute" not in sys.argv
 PRE_FR = os.environ.get("PRE_FR") == "1"      # HW-061: hybrid flow, stop before the autorouter (see main)
 
@@ -224,11 +224,18 @@ PLACE.update({
     "SW1": (65.1, 48.0, 0), "SW2": (73.5, 48.0, 0),    # R03 HW-086: 3 mm up (bottom edge 57.1), 2.0 mm below C21
     "C20": (60.5, 15.82, 0),      # HW-079: EN RC cap east of the J2 pins (GND reachable), next to the ESP_EN feed to U3
 })
+# R04 HW-106 (reviews HW-103/104/105): J4 order reversed under the same module outline (pin 1 VCC left), C14 / C13 at its
+# VCC pin; C19 at U3.3 and R25 in its old spot between the J2/J3 rows; C21 at U5.1, C22 at U5.5. The R04 GND links, vias
+# and reroutes are board-only: the .kicad_pcb is the source of truth for routing.
+PLACE.update({
+    "J4": (22.57, 5.55, 270), "C13": (15.85, 4.8, 90), "C14": (19.15, 4.975, 90),
+    "C19": (62.6, 6.0, 180), "R25": (53.9, 5.7, 180), "C21": (59.98, 42.0, 270), "C22": (67.0, 41.225, 270),
+})
 LOCKED = {"H1", "H2", "H3", "H4", "J1", "J2", "J3", "J4", "J5"}      # R03 HW-086: F1 is a 1206 SMD now
 FULL_CONNECT = set()          # R02: filled below with the assembled-option parts (fine-pitch GND pads, no starved spokes)
 # high-current / hot-loop GND pads: solid zone connection (GND-06)
 SOLID_PADS = {("C11", "2"), ("C12", "2"), ("U1", "1"), ("C16", "2"), ("C15", "2"), ("C2", "2"), ("C1", "2"), ("C3", "2"), ("C4", "2"), ("C5", "2"),
-              ("D2", "2"), ("C8", "2"), ("J5", "3")}           # HW-057: J5.3 next to the ring (starved thermal)
+              ("D2", "2"), ("C8", "2")}           # R04 HW105-03: J2.2 / J5.3 GND holes on thermal relief
 
 
 _PARKED = []
@@ -434,7 +441,7 @@ RING_NECK_Y = (15.5, 42.2)          # full-width ring ends (round caps to 16.25 
 # or holes). The module courtyards (J4 GY-NEO6MV2 26.08 x 35.6, J2 SuperMini) may overlap these courtyards only.
 UNDER = {"J4": ["U1", "U2", "L1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10", "C13", "C14", "C15", "C16",
                 "C17", "R5", "R7", "R8", "D2"],
-         "J2": ["C11", "C12", "R20", "R2", "C18", "C19", "R10", "R9", "C20"]}
+         "J2": ["C11", "C12", "R20", "R2", "C18", "R25", "R10", "R9", "C20"]}
 UNDER["J4"].append("R2")
 
 
@@ -1381,11 +1388,8 @@ def pours(board, net):
     gn = poly_zone(board, [(gx0, gy0), (gx1, gy0), (gx1, gy1), (gx0, gy1)], [F], rule=True)
     gn.SetDoNotAllowTracks(False); gn.SetDoNotAllowVias(False); gn.SetDoNotAllowPads(False)
     gn.SetDoNotAllowFootprints(False); gn.SetDoNotAllowZoneFills(False); gn.SetZoneName("J2_GAP_NECK")
-    # HW-036 / PCB3-04: no GND fill in the 1 mm2 via-less pocket below J4.3 / J4.4 (above the ESP_RX lane)
     if not ROUTE:                       # HW-061: with routing the areas are added by enforce_no_b (phase 2)
         add_no_b_areas(board)
-    nf = poly_zone(board, [(23.35, 5.75), (25.05, 5.75), (25.05, 6.95), (23.35, 6.95)], [F], rule=True)
-    nf.SetDoNotAllowVias(False); nf.SetZoneName("NOFILL_J4")
 
 
 def add_no_b_areas(board):
@@ -1464,7 +1468,7 @@ def design_rules(board):
         for pt in pats:
             ns.SetNetclassPatternAssignment(pt, name)
     tb = board.GetTitleBlock()
-    tb.SetTitle("GPS Modul - AselGate APRS iGate (ASELGATE-4021)"); tb.SetRevision("R03"); tb.SetDate(DATE)
+    tb.SetTitle("GPS Modul - AselGate APRS iGate (ASELGATE-4021)"); tb.SetRevision("R04"); tb.SetDate(DATE)
     tb.SetCompany("TA2DOU - Dogu")
 
 
@@ -1572,7 +1576,7 @@ TEXTS = [
     # R03 HW-077: text block in the former OLED area (x 52.5): DOU logo, yATOLYE (REQ-22), board code, date, signature
     # R03 HW-086: block 4.5 mm up (logo centre 41.5) above J5, the bottom edge moved up
     ("yAT\u00d6LYE", 52.5, 43.8, 0, 0, False),
-    ("ASELGATE-4021-R03", 52.5, 45.8, 0, 0, False), (DATE, 52.5, 47.4, 0, 0, False),
+    ("ASELGATE-4021-R04", 52.5, 45.8, 0, 0, False), (DATE, 52.5, 47.4, 0, 0, False),
     ("TA2DOU - by Dogu", 52.5, 49.0, 0, 0, False),
     # R03 HW-077 (REQ-21): "REMOVE FOR MODULE" group labels next to each block (not under a plugged module)
     ("REMOVE FOR MODULE", 67.8, 24.25, 0, 0, False), ("ESP: R25-R31", 67.8, 25.75, 0, 0, False),
@@ -1637,11 +1641,18 @@ REF_FORCE = {# PCB2-02 / P1-07: LED refs above the LED, resistor refs above the 
 
              "C23": (71.9, 42.9, "below"), "R19": (77.55 + DXR, 30.25 + DU6, "below (above = D8)"),
              "C27": (80.09 + DXR, 28.31 + DU6, "above (HW-060)"), "J6": (81.8 + DXR, 19.2 + DYR, "below")}
-# J4 pin legends (footprint rotated 270, PCB2-02): 2.54 mm pitch leaves no 1 mm gap at 0 deg -> 90 deg (X-07), each
-# directly below its pin (inside the module outline, over the masked lanes, no via under them), reading upwards and
-# ending 0.2 mm below the pad (no room above: CHASSIS ring opening 1.8 mm from the edge)
-# HW-093 (user): sockets are fitted - legends start 0.33 mm below the 1x04 socket body (pin line + 1.27), not under it
-J4_LEGEND = {n: (PLACE["J4"][0] - 2.54 * i, PLACE["J4"][1] + 1.6) for i, n in enumerate(("VCC", "RX", "TX", "GND"))}
+# R04 HW-106 / HW105-02: designators next to their own part, same side within a group
+REF_FORCE.update({
+    "R32": (63.1, 29.4, "left (R04)"), "R33": (63.1, 31.5, "left (R04)"), "R22": (63.1, 33.6, "left (R04)"),
+    "FB1": (63.1, 35.7, "left (R04)"), "C26": (81.005, 38.6, "below (R04)"), "C16": (33.75, 13.75, "above (R04)"),
+    "C15": (36.9, 13.75, "above (R04)"), "D5": (23.0, 51.6, "right (R04)"), "D6": (31.5, 51.6, "right (R04)"),
+    "D4": (38.8, 51.6, "right (R04)"), "J4": (32.95, 5.0, "right (R04)"), "C13": (15.85, 7.2, "below (R04)"),
+    "C14": (19.15, 7.2, "below (R04)"), "C19": (62.6, 4.75, "above (R04)"), "R25": (53.9, 4.3, "above (R04)"),
+    "C21": (59.98, 44.33, "below (R04)"), "C22": (67.0, 39.1, "above (R04)"),
+    "C24": (70.4, 38.4762, "above (R04)"),
+})
+# J4 pin legends (R04): horizontal, above the socket body, module naming VCC RX TX GND from pin 1
+J4_LEGEND = {n: (PLACE["J4"][0] + 2.54 * i, PLACE["J4"][1] - 2.45) for i, n in enumerate(("VCC", "RX", "TX", "GND"))}
 
 
 def _box(item, grow=0.0):
@@ -1684,7 +1695,7 @@ def silk(board, fps):
         if g.GetClass() == "PCB_TEXT" and g.GetLayer() == pcbnew.F_SilkS:
             g.SetKeepUpright(False)
             if g.GetText() in J4_LEGEND:
-                g.SetTextAngleDegrees(90); g.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_RIGHT)
+                g.SetTextAngleDegrees(0); g.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_CENTER)
                 g.SetPosition(V(*J4_LEGEND[g.GetText()]))
             else:
                 g.SetTextAngleDegrees(0)

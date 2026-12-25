@@ -26,9 +26,9 @@ def circle(x, y, r, layer, w=0.1):
             % (f(x), f(y), f(x + r), f(y), f(w), layer, U()))
 
 
-def text(s, x, y, layer, size=1.0, th=0.15):
-    return ('\t(fp_text user "%s" (at %s %s 0) (layer "%s") (uuid "%s")\n\t\t(effects (font (size %s %s) (thickness %s)))\n\t)\n'
-            % (s, f(x), f(y), layer, U(), f(size), f(size), f(th)))
+def text(s, x, y, layer, size=1.0, th=0.15, w=None, a=0):
+    return ('\t(fp_text user "%s" (at %s %s %s) (layer "%s") (uuid "%s")\n\t\t(effects (font (size %s %s) (thickness %s)))\n\t)\n'
+            % (s, f(x), f(y), f(a), layer, U(), f(size), f(w or size), f(th)))
 
 
 def pad(num, x, y, size, drill, shape="circle", layers='"*.Cu" "*.Mask"'):
@@ -230,7 +230,7 @@ def neo6m():
     s += text("GY-NEO6MV2 26.08x35.6 per SnapEDA ZC323200, confirm on part", cx, cy, "F.Fab", 0.8, 0.12)
     s += text("${REFERENCE}", cx, cy + 2.0, "F.Fab")
     for i, n in enumerate(("VCC", "RX", "TX", "GND")):
-        s += text(n, -3.2, -i * 2.54, "F.SilkS", 1.0, 0.15)
+        s += text(n, -2.45, -i * 2.54, "F.SilkS", 1.0, 0.15, w=0.75, a=90)      # HW-106: 0.75 wide, clear gap between names
     # header outline open on the module side (HW-033: pin legends are placed there on the board, under the module)
     s += line(-1.4, 1.4, 1.4, 1.4, "F.SilkS")
     s += line(-1.4, 1.4, -1.4, -9.0, "F.SilkS")
@@ -384,6 +384,29 @@ def ptc1206():
     return name, s + end("${KICAD10_3DMODEL_DIR}/Fuse.3dshapes/Fuse_1206_3216Metric.step")
 
 
+# ------------------------------------------------------------------ D8 MDD SMF5.0A (HW-106, HW105-04)
+SYSFP = r"C:\Program Files\KiCad\10.0\share\kicad\footprints"
+
+
+def smf_mdd():
+    """Stock KiCad D_SOD-123F with the MDD SMF5.0A recommended land: pads 1.2 x 1.2 mm at 3.2 mm centres (stock 1.1 at
+    2.8), courtyard +0.25 around the pads, cathode silk line moved clear of pad 1; body, 3D model unchanged."""
+    name = "D_SOD-123F_MDD_SMF5.0A"
+    with open(os.path.join(SYSFP, "Diode_SMD.pretty", "D_SOD-123F.kicad_mod"), encoding="utf8") as fh:
+        s = fh.read()
+    for a, b, n in (('(footprint "D_SOD-123F"', '(footprint "%s"' % name, 1),
+                    ('(property "Value" "D_SOD-123F"', '(property "Value" "%s"' % name, 1),
+                    ('(descr "D_SOD-123F")', '(descr "SOD-123F / SOD-123FL, land pattern per MDD SMF5.0A: pads 1.2x1.2 at 3.2 mm centres")', 1),
+                    ("(at -1.4 0)", "(at -1.6 0)", 1), ("(at 1.4 0)", "(at 1.6 0)", 1), ("(size 1.1 1.1)", "(size 1.2 1.2)", 2),
+                    ("(start -2.21 ", "(start -2.5 ", 3), ("(end -2.21 ", "(end -2.5 ", 1),
+                    ("(start -2.2 ", "(start -2.45 ", 2), ("(end -2.2 ", "(end -2.45 ", 2),
+                    ("(start 2.2 ", "(start 2.45 ", 2), ("(end 2.2 ", "(end 2.45 ", 2)):
+        if s.count(a) != n:
+            raise SystemExit("stock D_SOD-123F changed: %s x%d" % (a, s.count(a)))
+        s = s.replace(a, b)
+    return name, s
+
+
 if __name__ == "__main__":
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
@@ -394,7 +417,7 @@ if __name__ == "__main__":
                 fh.write(s)
             print(n)
         sys.exit(0)
-    for fn in (dsub15_xunpu, blx_a_eats, supermini, supermini_io_row, neo6m, esp32c3_mini1, oled096, ptc1206):
+    for fn in (dsub15_xunpu, blx_a_eats, supermini, supermini_io_row, neo6m, esp32c3_mini1, oled096, ptc1206, smf_mdd):
         n, s = fn()
         with open(os.path.join(out, n + ".kicad_mod"), "w", encoding="utf8", newline="\n") as fh:
             fh.write(s)

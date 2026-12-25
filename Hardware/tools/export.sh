@@ -2,13 +2,13 @@
 # Regenerate the ASELGATE_4021 schematic, run ERC, export PDF/PNG, netlists and BOM drafts (default variant
 # Full-assembled (R03, HW-073) + every KiCad design variant) to Review/<rev>. HW-048: project files are revision-neutral
 # (ASELGATE_4021.*); output names use the projectctl prefix (ASELGATE_4021-<rev>).
-# Usage: bash export.sh [png_dpi] [rev]          (rev default R03)
+# Usage: bash export.sh [png_dpi] [rev]          (rev default R04)
 # HW-073: build.py keeps the existing schematic UUIDs (keepuuid.py) and merges the .kicad_pro (board section kept),
 # so the schematic <-> board link survives a regeneration; pcb_build.py is needed only for layout changes.
 # footprints.py / logo_tools.py are NOT run here (they rewrite every footprint UUID); run them only after a
 # footprint change.
 SP="$(cd "$(dirname "$0")" && pwd)"
-H="$(cd "$SP/.." && pwd)"; REPO="$(cd "$H/.." && pwd)"; REV="${2:-R03}"; R="$REPO/Review/$REV"; mkdir -p "$R"
+H="$(cd "$SP/.." && pwd)"; REPO="$(cd "$H/.." && pwd)"; REV="${2:-R04}"; R="$REPO/Review/$REV"; mkdir -p "$R"
 P="ASELGATE_4021"; O="ASELGATE_4021-$REV"; K="/c/Program Files/KiCad/10.0/bin/kicad-cli.exe"
 VARIANTS="FULL_MOD ESP_ASM GPS_ASM GPSONLY_MOD GPSONLY_ASM"
 F='Reference,Value,Footprint,${QUANTITY},${DNP},MPN,Manufacturer,LCSC,JLC_Type,Alt_MPN,Alt_LCSC,Alt_DropIn,Lifecycle,Stock,Checked,Datasheet,Notes'

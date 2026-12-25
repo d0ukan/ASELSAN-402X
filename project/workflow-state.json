@@ -29,13 +29,13 @@
   "reviews": {
     "schematic": {
       "status": "PASS",
-      "revision": "R03",
-      "evidence": "REVIEW_LOG HW-100: R03 schematic delta 158f140 vs ea270c1 PASS (HW-099 text only), 2 minor 4 info",
-      "recorded_on": "2026-12-23",
-      "recorded_by": "hardware-reviewer (Opus) HW-100",
-      "commit": "158f140e257a4f7c046a8784373acd0eae144257",
-      "schematic_sha256": "9bdce0361963abfcedffe0abbf72a69e7a4ef5707d0090ddfca6b0ac04976c4c",
-      "design_sha256": "65b3cf358c773a3e4f473083361bc6fcd2a9fd597fc3855bc80f0e4aa99f2832"
+      "revision": "R04",
+      "evidence": "REVIEW_LOG.md HW-107",
+      "recorded_on": "2026-12-25",
+      "recorded_by": "Opus hardware-reviewer",
+      "commit": "22e25f1b150bb9dcaf9a1c0d7cb8c89d07d1393c",
+      "schematic_sha256": "524af7463020859a474d553d5a94d230eb52e7f2ab1172124161725be010d02b",
+      "design_sha256": "2b37480d03d566c15d1aeb92ec19140bf84d8fdc05204a95c79b3bf21aadea71"
     },
     "pcb": {
       "status": "PASS",
@@ -60,13 +60,13 @@
     },
     "schematic_2": {
       "status": "PASS",
-      "revision": "R03",
-      "evidence": "REVIEW_LOG HW-101: R03 schematic delta 158f140 vs ea270c1 PASS (HW-099 text only), 1 minor 4 info",
-      "recorded_on": "2026-12-23",
-      "recorded_by": "hardware-reviewer (Sonnet) HW-101",
-      "commit": "158f140e257a4f7c046a8784373acd0eae144257",
-      "schematic_sha256": "9bdce0361963abfcedffe0abbf72a69e7a4ef5707d0090ddfca6b0ac04976c4c",
-      "design_sha256": "65b3cf358c773a3e4f473083361bc6fcd2a9fd597fc3855bc80f0e4aa99f2832"
+      "revision": "R04",
+      "evidence": "REVIEW_LOG.md HW-108",
+      "recorded_on": "2026-12-25",
+      "recorded_by": "Sonnet hardware-reviewer",
+      "commit": "22e25f1b150bb9dcaf9a1c0d7cb8c89d07d1393c",
+      "schematic_sha256": "524af7463020859a474d553d5a94d230eb52e7f2ab1172124161725be010d02b",
+      "design_sha256": "2b37480d03d566c15d1aeb92ec19140bf84d8fdc05204a95c79b3bf21aadea71"
     },
     "pcb_2": {
       "status": "PASS",

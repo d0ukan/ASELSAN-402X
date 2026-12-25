@@ -241,7 +241,7 @@ s.pwr("VBUS", 122, 74)
 s.wire((122, 74), (122, 78), (127, 78))
 # HW047-S2-03: VBUS hot-plug clamp (cable L + ceramic C21 ringing vs AP2112 VIN abs max 6.5 V); place at J6
 D8 = s.add("Diode:SMF5V0A", "D8", "SMF5.0A", 122, 82, 270, ref_at=(125.5, 80.6, "left"), val_at=(127.6, 84.6, "left"),
-           fields=P("Diode_SMD:D_SOD-123F", "SMF5.0A", "MDD", "C193402", "Extended", "SMF5.0A (Jingdao)", "C169426",
+           fields=P("ASELGATE_4021:D_SOD-123F_MDD_SMF5.0A", "SMF5.0A", "MDD", "C193402", "Extended", "SMF5.0A (Jingdao)", "C169426",
                     "JLC 413287", "TVS unidirectional 5 V standoff, 6.4-7.0 V breakdown, 9.2 V clamp, 200 W, SOD-123F",
                     notes="VBUS hot-plug / ESD clamp at J6 (HW047-S2-03); pin 1 = K on VBUS",
                     dropin="drop-in (SMF5.0A SOD-123FL, same pads)"), **V_ESP)

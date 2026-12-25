@@ -7905,7 +7905,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Diode_SMD:D_SOD-123F"
+		(property "Footprint" "ASELGATE_4021:D_SOD-123F_MDD_SMF5.0A"
 			(at 154.94 104.14 0)
 			(effects
 				(font

@@ -2164,3 +2164,9 @@ HW-106 (Designer): J4 footprint corrected (pin 1 VCC left, body below), J4 Notes
 Reviewed blobs: interface.kicad_sch 1822c4fa, cover.kicad_sch 647ea306, J4 footprint 43391425 (full list in the task reports).
 Open for the PCB stage: HW107-01 / HW108-01 cover row also names ground and label fixes, confirm after layout; HW107-02 / HW108-02 cover picture still shows R03; HW107-03 / HW108-04 module size from SnapEDA, confirm on the part.
 Manager decision: J4 holes 0.53 mm left, so the module outline stays where it was and no courtyard exception is needed.
+
+## HW-106 stage 2: R04 PCB layout (Designer), for review in HW-109 / HW-110
+
+All R04 actions of the HW-103/104/105 table done, except HW103-04 in part: C19 (100 nF) to U3.3 20.9 -> 4.7 mm, C18 (10 uF) stays at 17.6 mm (no nearer free spot). Moved parts: J4, C13, C14, C19, R25, C21, C22. D8 uses the new project footprint D_SOD-123F_MDD_SMF5.0A (one Footprint field in power.kicad_sch). Cover picture replaced.
+
+Manager check: DRC 0 except the 8 known J3-in-J2 exclusions and 4 BOM-only parity items; ERC 0; GND cut test one piece (83 pads; R03: 40 + 43); RF line, chassis ring tracks and outline equal to R03. Limit: `pcb_build.py` gives the R04 placement but not the routing; the board file is the source.
