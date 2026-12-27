@@ -16,6 +16,7 @@ REV_HISTORY = [  # (rev, date, change) - newest last
     ("R02", "2026-12-09", "On-board ESP32-C3 + USB-C and GPS as assembly options, GPS through the ESP32"),
     ("R03", "2026-12-14", "On-board ESP32-C3 and GPS as default, no OLED, PTC fuse, smaller board"),
     ("R04", "2026-12-25", "GPS socket pin order corrected, stronger ground, clearer labels"),
+    ("R05", "2026-12-27", "Ground vias moved out of the logo"),
 ]
 
 CONTENTS = [  # (page, sheet name, content)
@@ -64,11 +65,11 @@ def cover(cv, tb, repo, here):
     # 3D render, centred between the project lines and the revision table
     bx1, by1, bx2, by2 = CX - 65, Y0 + 73, CX + 65, Y0 + 157
     g.append(mrect(bx1, by1, bx2, by2))
-    render = os.path.join(repo, "Review", "R04", "ASELGATE_4021-R04_PCB-3D-cover.png")       # HW-106
+    render = os.path.join(repo, "Review", "R05", "ASELGATE_4021-R05_PCB-3D-cover.png")       # HW-117
     img, (iw, ih) = mimage(render, CX, (by1 + by2) / 2, 126, by2 - by1 - 4)
     g.append(img)
     # revision history, bottom left; right edge x 174 = 13 mm left of the title block (HW-068)
-    rh = 5.5
+    rh = 4.5                                   # HW-117: five revisions in the space under the picture
     mtable(g, [("Rev", "Date", "Change")] + REV_HISTORY, [X0 + 5, X0 + 17, X0 + 40, X0 + 164],
            Y0 + AH - 3 - rh * (len(REV_HISTORY) + 1), rh, 1.7)
     return iw, ih

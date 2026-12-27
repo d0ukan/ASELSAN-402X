@@ -45,7 +45,7 @@ DY = ESPY - 3.2                     # -0.45: J2/J3 pin rows moved up
 XL = 5.25
 OX, OY = 100.0 - XL, 100.0          # board top-left corner stays at sheet (100, 100)
 J1Y = 19.255                        # J1 pin-1 Y (J1 on the LEFT edge, rot 270: flange line = x 0 = XL - overhang)
-DATE = "2026-12-25"
+DATE = "2026-12-27"
 ROUTE = "--noroute" not in sys.argv
 PRE_FR = os.environ.get("PRE_FR") == "1"      # HW-061: hybrid flow, stop before the autorouter (see main)
 
@@ -1474,7 +1474,7 @@ def design_rules(board):
         for pt in pats:
             ns.SetNetclassPatternAssignment(pt, name)
     tb = board.GetTitleBlock()
-    tb.SetTitle("GPS Modul - AselGate APRS iGate (ASELGATE-4021)"); tb.SetRevision("R04"); tb.SetDate(DATE)
+    tb.SetTitle("GPS Modul - AselGate APRS iGate (ASELGATE-4021)"); tb.SetRevision("R05"); tb.SetDate(DATE)
     tb.SetCompany("TA2DOU - Dogu")
 
 
@@ -1582,7 +1582,7 @@ TEXTS = [
     # R03 HW-077: text block in the former OLED area (x 52.5): DOU logo, yATOLYE (REQ-22), board code, date, signature
     # R03 HW-086: block 4.5 mm up (logo centre 41.5) above J5, the bottom edge moved up
     ("yAT\u00d6LYE", 52.5, 43.8, 0, 0, False),
-    ("ASELGATE-4021-R04", 52.5, 45.8, 0, 0, False), (DATE, 52.5, 47.4, 0, 0, False),
+    ("ASELGATE-4021-R05", 52.5, 45.8, 0, 0, False), (DATE, 52.5, 47.4, 0, 0, False),
     ("TA2DOU - by Dogu", 52.5, 49.0, 0, 0, False),
     # R03 HW-077 (REQ-21): "REMOVE FOR MODULE" group labels next to each block (not under a plugged module)
     ("REMOVE FOR MODULE", 67.8, 24.25, 0, 0, False), ("ESP: R25-R31", 67.8, 25.75, 0, 0, False),
@@ -1609,6 +1609,7 @@ TEXTS = [
     ("DEBUG", LEDXS["D4"] + 2.1, LEDROW_Y + 2.35, 0, -1, True),
 ]
 LOGO_POS = (52.5, 41.5, 0)                 # R03 HW-086: 4.5 mm up (was 46.0)
+LOGO_VIAS = [(48.95, 41.9), (56.05, 41.9)]  # R05 HW-117: GND stitching beside the logo instead of inside it
 REF_REPORT = []
 # fixed designator spots (X-07), each checked by DRC; all others are placed automatically (above -> below -> left)
 REF_FORCE = {# PCB2-02 / P1-07: LED refs above the LED, resistor refs above the resistor
@@ -1907,6 +1908,10 @@ def stitch(board, step=3.5, d=0.6, drill=0.3, box=None):
                     cands.append((x, y))
             x += step
         y += step
+    # R05 HW-117: no stitching via inside the DOU logo artwork (6.0 x 2.2 mm); LOGO_VIAS replace them
+    cands = [(x, y) for x, y in cands if abs(x - LOGO_POS[0]) > 3.45 or abs(y - LOGO_POS[1]) > 1.55]
+    if not box:
+        cands += LOGO_VIAS
     vias = [add_via(board, gnd, x, y, d, drill) for x, y in cands]
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     zf = [z for z in board.Zones() if not z.GetIsRuleArea() and z.GetNetname() == "GND"]

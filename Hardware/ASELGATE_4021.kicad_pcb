@@ -9,8 +9,8 @@
 	(paper "A4")
 	(title_block
 		(title "GPS Modul - AselGate APRS iGate (ASELGATE-4021)")
-		(date "2026-12-25")
-		(rev "R04")
+		(date "2026-12-27")
+		(rev "R05")
 		(company "TA2DOU - Dogu")
 	)
 	(layers
@@ -31419,7 +31419,7 @@
 			)
 		)
 	)
-	(gr_text "ASELGATE-4021-R04"
+	(gr_text "ASELGATE-4021-R05"
 		(at 147.25 145.8 0)
 		(layer "F.SilkS")
 		(uuid "d144ad73-f1ad-441d-8054-75a4ad4aa7f7")
@@ -31430,7 +31430,7 @@
 			)
 		)
 	)
-	(gr_text "2026-12-25"
+	(gr_text "2026-12-27"
 		(at 147.25 147.4 0)
 		(layer "F.SilkS")
 		(uuid "b69c5412-b404-4b73-8327-7accfdca2d61")
@@ -33867,7 +33867,7 @@
 		(uuid "107b74ba-9826-4099-9ea2-7ec005bd6505")
 	)
 	(via
-		(at 171.4 121)
+		(at 171.4 122)
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
@@ -34507,7 +34507,7 @@
 		(uuid "724cec77-dde6-4bb9-9812-4cb6003b53b6")
 	)
 	(via
-		(at 148.9 141.9)
+		(at 150.8 141.9)
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
@@ -35171,7 +35171,7 @@
 		(uuid "f89bb723-d85b-4cf5-b5ec-f8b2eb7a4c90")
 	)
 	(via
-		(at 145.4 141.9)
+		(at 143.7 141.9)
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
