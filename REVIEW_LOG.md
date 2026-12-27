@@ -2236,3 +2236,17 @@ Manager check: DRC with parity only the 8 known J3-in-J2 exclusions and 4 BOM-on
 | PCB R05 | PASS, 0 minor, 2 info | PASS, 0 minor, 3 info |
 
 Reviewed as working-tree blobs (PCB `2ce86623`); the HW-117 commit holds exactly these blobs. Not checked: tool scripts were read, not run; ESD return judged by geometry only.
+
+## HW-120, HW-121 / HW-122: R05 manufacturing outputs (design commit c57fc57)
+
+HW-120 (Designer): Manufacturing/R05, 16 files + manifest, same set and export settings as R04. BOM and PnP csv/txt byte-identical to R04.
+
+| Check | HW-121 (Opus) | HW-122 (Sonnet) |
+|---|---|---|
+| Gerber / drill vs own export of c57fc57 | 0 differences | 0 differences |
+| Connectivity from the Gerbers | 105 nets, 0 opens, 0 shorts | 0 opens, 0 shorts |
+| BOM 36 lines / 80 parts = PnP = board | yes | yes |
+| Difference to R04 | 3 GND holes, F.Silk revision/date | same |
+| Verdict | manufacturing PASS (3 info) | manufacturing PASS (4 info) |
+
+MANIFEST.sha256: 17c1803847d700064ae1f7a0681c01417cf631dea94d5b959a53275d4174e736. Info items carried from R04: FAB wording "continuous" ring, BOM stock dates, J5 MPN spelling, small PnP PDF table. Not checked: live stock, assembler placement preview.

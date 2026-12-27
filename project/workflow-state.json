@@ -49,14 +49,14 @@
     },
     "manufacturing": {
       "status": "PASS",
-      "revision": "R04",
-      "evidence": "REVIEW_LOG.md HW-115 / HW-116",
-      "recorded_on": "2026-12-25",
+      "revision": "R05",
+      "evidence": "REVIEW_LOG.md HW-121 / HW-122",
+      "recorded_on": "2026-12-27",
       "recorded_by": "Opus + Sonnet hardware-reviewers",
-      "commit": "3299b26b0a6fa9af98a8db9a8cec8163959ce5d4",
-      "manifest_sha256": "a1b77f081a8cf99ece9ec7978a754072aa77a6060f83991b57383c6d4423d6e3",
-      "schematic_sha256": "c7c6871de67ffe55a0a94da7267f054a9c4e70e89f4ff5f453d55b3bc3ba341e",
-      "design_sha256": "ab202051ac091d32ad71613feb686bebad309d3554d3cc5276ac050c9794f7dc"
+      "commit": "3b187a3c423814603140b1277b0294d57e237459",
+      "manifest_sha256": "17c1803847d700064ae1f7a0681c01417cf631dea94d5b959a53275d4174e736",
+      "schematic_sha256": "4fda33fde1644eabaf91aaa0c9884a0725f7e1866c2497a56d5f542a2fe71266",
+      "design_sha256": "6d0fac527bfdb94acbc6deab41227c700017d5cfe69413ed44f66fa07ee3e63f"
     },
     "schematic_2": {
       "status": "PASS",

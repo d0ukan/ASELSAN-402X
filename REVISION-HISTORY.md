@@ -2,6 +2,23 @@
 
 At every revision change (REL-01/02), the Manager asks the user "what changed, and why?" and adds it here as bullet points. Write the new revision at the top. Variants are not revisions; they are kept in the "Variants" table of `Project-README.md`.
 
+## ASELGATE_4021-R05 — 2026-12-27 (released)
+
+**Approved by:** TA2DOU - Dogu (G1 2026-12-27)
+
+**Changes**
+- Two GND vias moved out of the DOU logo, one GND via moved off the U4 pin 1 mark.
+- No change in circuit, BOM, part positions, tracks or board size.
+
+**Reason**
+- The user wanted the logo free of via holes.
+
+**Affected boards / files**
+- Hardware/ (PCB, title blocks, cover, tools), Manufacturing/R05, README, Project-README.
+
+**Known errors of the previous revision (errata)**
+- R04: cosmetic only (via holes in the logo).
+
 ## ASELGATE_4021-R04 — 2026-12-25 (released)
 
 **Approved by:** TA2DOU - Dogu (G1 2026-12-25)
