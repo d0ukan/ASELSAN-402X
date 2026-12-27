@@ -2223,3 +2223,16 @@ HW-114 (Designer): Manufacturing/R04, 16 files + manifest, same set as R03. BOM 
 | Verdict | manufacturing PASS (4 info) | manufacturing PASS (4 info) |
 
 MANIFEST.sha256: a1b77f081a8cf99ece9ec7978a754072aa77a6060f83991b57383c6d4423d6e3. Info kept: FAB wording "continuous" ring (gaps at the U3 antenna and J7 by design), stock dates in the BOM older than the 2026-12-23 check, J5 MPN spelling, preview check of rotations at the assembler.
+
+## HW-117, HW-118 / HW-119: R05, GND vias out of the logo (delta vs R04 00a8f4b)
+
+User decision 2026-12-27: move the two GND vias out of the DOU logo. HW-117 (Designer): (145.4,141.9) -> (143.7,141.9), (148.9,141.9) -> (150.8,141.9), and HW112-01 (171.4,121.0) -> (171.4,122.0) off the U4 pin 1 mark. Revision and date R05 / 2026-12-27 on board and sheets, cover row and picture. No net, part, placement, track, zone fill or outline change. The U4 via move is in the board file only, not in `pcb_build.py`.
+
+Manager check: DRC with parity only the 8 known J3-in-J2 exclusions and 4 BOM-only items, 0 unconnected; ERC 0; own R04/R05 item comparison shows only the 3 vias and 2 silk texts.
+
+| Scope | HW-118 (Reviewer 1, Opus) | HW-119 (Reviewer 2, Sonnet) |
+|---|---|---|
+| Schematic R05 | PASS, 0 minor | PASS, 0 minor |
+| PCB R05 | PASS, 0 minor, 2 info | PASS, 0 minor, 3 info |
+
+Reviewed as working-tree blobs (PCB `2ce86623`); the HW-117 commit holds exactly these blobs. Not checked: tool scripts were read, not run; ESD return judged by geometry only.

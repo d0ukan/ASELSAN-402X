@@ -5,7 +5,7 @@
   "review_depth": "High",
   "requirements_revision": "REQ-8",
   "pcb_requirements_revision": "PCB-6",
-  "design_revision": "R04",
+  "design_revision": "R05",
   "input_approval": {
     "status": "APPROVED",
     "revision": "REQ-8",
@@ -29,23 +29,23 @@
   "reviews": {
     "schematic": {
       "status": "PASS",
-      "revision": "R04",
-      "evidence": "REVIEW_LOG.md HW-112",
-      "recorded_on": "2026-12-25",
+      "revision": "R05",
+      "evidence": "REVIEW_LOG.md HW-118",
+      "recorded_on": "2026-12-27",
       "recorded_by": "Opus hardware-reviewer",
-      "commit": "53e50b144ff3e9a0002910b2afb4047f214408e7",
-      "schematic_sha256": "c7c6871de67ffe55a0a94da7267f054a9c4e70e89f4ff5f453d55b3bc3ba341e",
-      "design_sha256": "ab202051ac091d32ad71613feb686bebad309d3554d3cc5276ac050c9794f7dc"
+      "commit": "c57fc57c60efcff3d28ace5db5bfe1cbd9ae8fa9",
+      "schematic_sha256": "4fda33fde1644eabaf91aaa0c9884a0725f7e1866c2497a56d5f542a2fe71266",
+      "design_sha256": "6d0fac527bfdb94acbc6deab41227c700017d5cfe69413ed44f66fa07ee3e63f"
     },
     "pcb": {
       "status": "PASS",
-      "revision": "R04",
-      "evidence": "REVIEW_LOG.md HW-112",
-      "recorded_on": "2026-12-25",
+      "revision": "R05",
+      "evidence": "REVIEW_LOG.md HW-118",
+      "recorded_on": "2026-12-27",
       "recorded_by": "Opus hardware-reviewer",
-      "commit": "53e50b144ff3e9a0002910b2afb4047f214408e7",
-      "schematic_sha256": "c7c6871de67ffe55a0a94da7267f054a9c4e70e89f4ff5f453d55b3bc3ba341e",
-      "design_sha256": "ab202051ac091d32ad71613feb686bebad309d3554d3cc5276ac050c9794f7dc"
+      "commit": "c57fc57c60efcff3d28ace5db5bfe1cbd9ae8fa9",
+      "schematic_sha256": "4fda33fde1644eabaf91aaa0c9884a0725f7e1866c2497a56d5f542a2fe71266",
+      "design_sha256": "6d0fac527bfdb94acbc6deab41227c700017d5cfe69413ed44f66fa07ee3e63f"
     },
     "manufacturing": {
       "status": "PASS",
@@ -60,34 +60,34 @@
     },
     "schematic_2": {
       "status": "PASS",
-      "revision": "R04",
-      "evidence": "REVIEW_LOG.md HW-113",
-      "recorded_on": "2026-12-25",
+      "revision": "R05",
+      "evidence": "REVIEW_LOG.md HW-119",
+      "recorded_on": "2026-12-27",
       "recorded_by": "Sonnet hardware-reviewer",
-      "commit": "53e50b144ff3e9a0002910b2afb4047f214408e7",
-      "schematic_sha256": "c7c6871de67ffe55a0a94da7267f054a9c4e70e89f4ff5f453d55b3bc3ba341e",
-      "design_sha256": "ab202051ac091d32ad71613feb686bebad309d3554d3cc5276ac050c9794f7dc"
+      "commit": "c57fc57c60efcff3d28ace5db5bfe1cbd9ae8fa9",
+      "schematic_sha256": "4fda33fde1644eabaf91aaa0c9884a0725f7e1866c2497a56d5f542a2fe71266",
+      "design_sha256": "6d0fac527bfdb94acbc6deab41227c700017d5cfe69413ed44f66fa07ee3e63f"
     },
     "pcb_2": {
       "status": "PASS",
-      "revision": "R04",
-      "evidence": "REVIEW_LOG.md HW-113",
-      "recorded_on": "2026-12-25",
+      "revision": "R05",
+      "evidence": "REVIEW_LOG.md HW-119",
+      "recorded_on": "2026-12-27",
       "recorded_by": "Sonnet hardware-reviewer",
-      "commit": "53e50b144ff3e9a0002910b2afb4047f214408e7",
-      "schematic_sha256": "c7c6871de67ffe55a0a94da7267f054a9c4e70e89f4ff5f453d55b3bc3ba341e",
-      "design_sha256": "ab202051ac091d32ad71613feb686bebad309d3554d3cc5276ac050c9794f7dc"
+      "commit": "c57fc57c60efcff3d28ace5db5bfe1cbd9ae8fa9",
+      "schematic_sha256": "4fda33fde1644eabaf91aaa0c9884a0725f7e1866c2497a56d5f542a2fe71266",
+      "design_sha256": "6d0fac527bfdb94acbc6deab41227c700017d5cfe69413ed44f66fa07ee3e63f"
     }
   },
   "export_approval": {
     "status": "APPROVED",
-    "revision": "R04",
-    "evidence": "User chat 2026-12-25: 'G1 onay, oluştur' (R04, after HW-112/113 PASS x2)",
-    "recorded_on": "2026-12-25",
-    "recorded_by": null,
-    "commit": "3299b26b0a6fa9af98a8db9a8cec8163959ce5d4",
-    "schematic_sha256": "c7c6871de67ffe55a0a94da7267f054a9c4e70e89f4ff5f453d55b3bc3ba341e",
-    "design_sha256": "ab202051ac091d32ad71613feb686bebad309d3554d3cc5276ac050c9794f7dc"
+    "revision": "R05",
+    "evidence": "User chat 2026-12-27: 'G1 onay, oluştur' (R05, after HW-118/119 PASS x2)",
+    "recorded_on": "2026-12-27",
+    "recorded_by": "DOU",
+    "commit": "c57fc57c60efcff3d28ace5db5bfe1cbd9ae8fa9",
+    "schematic_sha256": "4fda33fde1644eabaf91aaa0c9884a0725f7e1866c2497a56d5f542a2fe71266",
+    "design_sha256": "6d0fac527bfdb94acbc6deab41227c700017d5cfe69413ed44f66fa07ee3e63f"
   },
   "blocking_issues": [],
   "deliverables": [
