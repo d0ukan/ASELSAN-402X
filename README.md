@@ -1,6 +1,8 @@
 <p align="center"><img src="Hardware-Library/logos/DOU-02-Logo.svg" alt="DOU" width="160"></p>
 
-# GPS Modul · AselGate APRS iGate
+# ASELSAN 402X GPS Modul · AselGate APRS iGate
+
+<p align="center"><img src="images/board-front.png" alt="GPS and APRS iGate board for the ASELSAN 4021 radio, 3D view" width="800"></p>
 
 **Code:** `ASELGATE_4021` · **Revision:** R05 · **Designer:** TA2DOU - Dogu
 
@@ -9,9 +11,42 @@ An add-on board for the **ASELSAN 4021** VHF mobile radio. It plugs into the rad
 - **GPS → radio:** the GPS position (NMEA, 9600 baud) goes through the ESP32-C3 to the radio's RS232 data input.
 - **Radio → internet (iGate):** the ESP32-C3 receives the radio's RS232 data output and forwards it over Wi-Fi to APRS-IS.
 
+**Radio compatibility:** designed for the ASELSAN 4021. The 4025 is covered by the same maintenance manual and option connector table, but has not been tried. For any other 402X model, compare the DB15 pinout [below](#radio-connection-db15-option-port) before connecting.
+
+*Independent amateur radio project, not affiliated with or endorsed by ASELSAN. ASELSAN is a trademark of its owner.*
+
 A second RS232 port (J5: TX, RX, GND) on the ESP32 is free for other uses. (The R02 OLED was removed in R03.)
 
 > **Status: R05 released.** Schematic and PCB passed two independent reviews each, the manufacturing files passed two independent reviews, and the release is approved (G1). Manufacturing files for the Full-assembled variant are in [`Manufacturing/R05`](Manufacturing/R05). **Do not build R03:** its GY-NEO6MV2 socket (J4) has the pin order reversed. Older files (R01-R04) stay in `Manufacturing/` for the record. The board has not been built and tested yet.
+
+## Pictures
+
+3D renders of R05; no board has been built yet.
+
+| Top | Bottom |
+| :---: | :---: |
+| <img src="images/board-top.png" alt="Board top side" width="420"> | <img src="images/board-bottom.png" alt="Board bottom side" width="420"> |
+
+<p align="center"><img src="images/board-usb-side.png" alt="Board seen from the USB-C side" width="640"></p>
+
+<details>
+<summary><b>Schematic sheets</b> (click to open)</summary>
+
+Full schematic: [PDF](Manufacturing/R05/ASELGATE_4021-R05_SCH.pdf)
+
+**Power**
+<img src="images/schematic-power.png" alt="Power sheet">
+
+**RS232 and module sockets**
+<img src="images/schematic-rs232-modules.png" alt="RS232 and modules sheet">
+
+**ESP32**
+<img src="images/schematic-esp32.png" alt="ESP32 sheet">
+
+**GPS**
+<img src="images/schematic-gnss.png" alt="GNSS sheet">
+
+</details>
 
 ## Block diagram
 
@@ -81,6 +116,7 @@ All other pins are not connected.
 | `Hardware/tools/` | Python scripts that generate the schematic, footprints, PCB, BOM and exports |
 | `Hardware-Library/` | Logos, sheet template, DRC rules, part catalog |
 | `Manufacturing/` | Release outputs: `R01`, `R02`, `R03`, `R04`, `R05` (Gerber, BOM, PnP, FAB, ASSY, SCH, STEP, manifest) |
+| `images/` | Board renders and schematic pictures for this page |
 | `Project-README.md` | Requirements, decisions, PCB notes and open items |
 | `REVIEW_LOG.md` | Independent schematic and PCB review records |
 
