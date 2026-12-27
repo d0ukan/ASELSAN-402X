@@ -63,7 +63,7 @@ Bunlar R05'in bilgisayar çizimleridir, gerçek kart fotoğrafı değildir.
 ## Nasıl çalışır?
 
 ```mermaid
-flowchart LR
+flowchart TB
     T["Telsiz<br/>DB15 soketi"] -->|"13,2 V besleme"| B["Koruma ve<br/>3,3 V regülatör"]
     B --> E["ESP32-C3"]
     G["GPS"] -->|"konum"| E
